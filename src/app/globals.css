@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* Performance Fixes for Smooth Scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Performance Utility: Apply to complex animated elements 
+  Forces the browser to handle rendering via GPU hardware acceleration
+*/
+.will-animate {
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+:root {
+  --background: #0000;
+  --foreground: #fff;
+  --primary: #E8C262;
+  --secondary: #D9D9D9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --font-sans: var(--font-cabinet-grotesk);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --primary: #E8C262;
+    --secondary: #D9D9D9;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+h1 {
+  font-size: 3.646vw;
+  line-height: 100%;
+  font-weight: 500 !important;
+  letter-spacing: 1px;
+
+  span {
+    font-size: 3.125vw;
+    color: var(--primary);
+  }
+}
+
+h2 {
+  font-size: 3.646vw;
+  line-height: 100%;
+  font-weight: 400 !important;
+
+  span {
+    font-size: 3.646vw;
+    color: var(--primary);
+  }
+}
+
+h3 {
+  font-size: 2.6vw;
+  line-height: 100%;
+  font-weight: 400 !important;
+}
+
+h4 {
+  font-size: 1.823vw;
+  line-height: 100%;
+  font-weight: 500 !important;
+}
+
+
+li {
+  font-size: 1vw;
+  line-height: 100%;
+}
+
+p {
+  font-size: 1vw;
+  line-height: 125% !important;
+  color: var(--secondary);
+}
+
+@keyframes team-marquee-ltr {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.team-marquee-track {
+  animation: team-marquee-ltr 40s linear infinite;
+  will-change: transform;
+}
+
+@keyframes primary-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.primary-marquee-track {
+  animation: primary-marquee-left 40s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-marquee-track {
+    animation: none;
+  }
+
+  .primary-marquee-track {
+    animation: none;
+  }
+
+  .hero-progress-fill {
+    animation-duration: 0.01ms;
+  }
+}
+
+@keyframes hero-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-fill {
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation-name: hero-progress-fill;
+  animation-duration: 6s;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
+
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 37px;
+    line-height: 100%;
+    font-weight: 500 !important;
+    letter-spacing: 1px;
+
+    span {
+      font-size: 32px;
+      color: var(--primary);
+    }
+  }
+
+  h2 {
+    font-size: 37px;
+    line-height: 100%;
+    font-weight: 400 !important;
+
+    span {
+      font-size: 37px;
+      color: var(--primary);
+    }
+  }
+
+  h3 {
+    font-size: 27px;
+    line-height: 100%;
+    font-weight: 400 !important;
+  }
+
+  h4 {
+    font-size: 19px;
+    line-height: 100%;
+    font-weight: 500 !important;
+  }
+
+
+  li {
+    font-size: 10px;
+    line-height: 100%;
+  }
+
+  p {
+    font-size: 10px;
+    line-height: 125% !important;
+    color: var(--secondary);
+  }
+}
