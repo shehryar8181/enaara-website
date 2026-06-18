@@ -175,24 +175,24 @@ p {
 
 @media (max-width: 1024px) {
   h1 {
-    font-size: 30px;
+    font-size: 34px;
     line-height: 100%;
     font-weight: 500 !important;
     letter-spacing: 1px;
 
     span {
-      font-size: 30px;
+      font-size: 34px;
       color: var(--primary);
     }
   }
 
   h2 {
-    font-size: 37px;
+    font-size: 30px;
     line-height: 100%;
     font-weight: 400 !important;
 
     span {
-      font-size: 37px;
+      font-size: 30px;
       color: var(--primary);
     }
   }
@@ -216,7 +216,8 @@ p {
   }
 
   p {
-    font-size: 10px;
+    font-size: 12px;
+    
     line-height: 125% !important;
     color: var(--secondary);
   }

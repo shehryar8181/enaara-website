@@ -103,7 +103,7 @@ export default function HeroSection() {
                     </div>
                 </div>
 
-                <div className="relative z-20 lg:mt-[5vw] flex items-center gap-2 lg:gap-[1vw]">
+                <div className="relative z-20 pb-4 lg:pb-0 lg:mt-[5vw] flex items-center gap-2 lg:gap-[1vw]">
                     <button
                         type="button"
                         onClick={() => goToSlide(0)}
