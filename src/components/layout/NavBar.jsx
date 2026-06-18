@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import DesktopNav from "./DesktopNav";
 import MobileNav from "./MobileNav";
 
@@ -22,6 +22,16 @@ export default function NavBar() {
     const headerRef = useRef(null);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const [headerHeight, setHeaderHeight] = useState(0);
+
+    useLayoutEffect(() => {
+        const measure = () => {
+            if (headerRef.current) setHeaderHeight(headerRef.current.offsetHeight);
+        };
+        measure();
+        window.addEventListener("resize", measure);
+        return () => window.removeEventListener("resize", measure);
+    }, []);
 
     const handleScroll = useCallback(() => {
         setIsScrolled(window.scrollY > 24);
@@ -43,7 +53,7 @@ export default function NavBar() {
                     pathname={pathname}
                     isOpen={isMenuOpen}
                     onOpenChange={setIsMenuOpen}
-                    headerRef={headerRef}
+                    headerHeight={headerHeight}
                 />
             </div>
         </nav>

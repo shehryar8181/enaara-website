@@ -175,13 +175,13 @@ p {
 
 @media (max-width: 1024px) {
   h1 {
-    font-size: 37px;
+    font-size: 30px;
     line-height: 100%;
     font-weight: 500 !important;
     letter-spacing: 1px;
 
     span {
-      font-size: 32px;
+      font-size: 30px;
       color: var(--primary);
     }
   }

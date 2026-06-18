@@ -18,8 +18,8 @@ const SLIDES = [
         image: "/msr-1.png",
         title: (
             <>
-                <span>Madison</span> Square Mall Rawalpindi — operational retail
-                in the heart of Saddar
+                <span>Madison</span> commercial properties sustaining prime mall
+                retail destinations
             </>
         ),
         description:
@@ -29,8 +29,8 @@ const SLIDES = [
         image: "/msl-1.png",
         title: (
             <>
-                <span>Prime</span> urban developments built for long-term
-                commercial value
+                <span>Enaara</span> developers portfolios reflecting urban land
+                growth expectations
             </>
         ),
         description:
@@ -72,9 +72,9 @@ export default function HeroSection() {
                     "linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.55) 50.48%, #000000 100%)",
             }} aria-hidden="true" />
 
-            <div className="relative z-10 container mx-auto flex h-full max-w-[90%] flex-col items-center justify-end pb-[3vw]">
-                <div className="flex w-full items-end gap-[7vw]">
-                    <div className="grid flex-1 *:col-start-1 *:row-start-1">
+            <div className="relative z-10 container mx-auto flex h-full max-w-[95%] lg:max-w-[90%] flex-col items-center pb-[3vw] lg:justify-end">
+                <div className="flex w-full flex-1 flex-col items-center justify-center gap-6 lg:flex-none lg:flex-row lg:items-end lg:gap-[7vw] lg:text-left">
+                    <div className="grid w-full max-w-xl lg:max-w-none lg:flex-1 *:col-start-1 *:row-start-1">
                         {SLIDES.map((slide, index) => (
                             <div
                                 key={`title-${slide.image}`}
@@ -88,7 +88,7 @@ export default function HeroSection() {
                         ))}
                     </div>
 
-                    <div className="grid flex-1 *:col-start-1 *:row-start-1">
+                    <div className="grid w-full max-w-xl lg:max-w-none lg:flex-1 *:col-start-1 *:row-start-1">
                         {SLIDES.map((slide, index) => (
                             <div
                                 key={`description-${slide.image}`}
@@ -97,17 +97,17 @@ export default function HeroSection() {
                                     : "pointer-events-none opacity-0"
                                     }`}
                             >
-                                <p className="text-[1.3vw]!">{slide.description}</p>
+                                <p className="text-[16px]! lg:text-[1.3vw]!">{slide.description}</p>
                             </div>
                         ))}
                     </div>
                 </div>
 
-                <div className="relative z-20 mt-[5vw] flex items-center gap-[1vw]">
+                <div className="relative z-20 lg:mt-[5vw] flex items-center gap-2 lg:gap-[1vw]">
                     <button
                         type="button"
                         onClick={() => goToSlide(0)}
-                        className={`cursor-pointer text-[1vw] transition-opacity duration-300 ${activeIndex === 0 ? "opacity-100" : "opacity-50"
+                        className={`cursor-pointer text-sm lg:text-[1vw] transition-opacity duration-300 ${activeIndex === 0 ? "opacity-100" : "opacity-50"
                             }`}
                         aria-label="Go to slide 1"
                         aria-current={activeIndex === 0 ? "true" : undefined}
@@ -115,7 +115,7 @@ export default function HeroSection() {
                         01
                     </button>
 
-                    <div className="h-[0.3vw] w-[20vw] shrink-0 overflow-hidden rounded-full bg-white/30">
+                    <div className="lg:h-[0.3vw] lg:w-[20vw] h-1 w-45 shrink-0 overflow-hidden rounded-full bg-white/30">
                         <div
                             key={progressKey}
                             className="hero-progress-fill h-full w-full rounded-full bg-white"
@@ -126,7 +126,7 @@ export default function HeroSection() {
                     <button
                         type="button"
                         onClick={() => goToSlide(1)}
-                        className={`cursor-pointer text-[1vw] transition-opacity duration-300 ${activeIndex === 1 ? "opacity-100" : "opacity-50"
+                        className={`cursor-pointer text-sm lg:text-[1vw] transition-opacity duration-300 ${activeIndex === 1 ? "opacity-100" : "opacity-50"
                             }`}
                         aria-label="Go to slide 2"
                         aria-current={activeIndex === 1 ? "true" : undefined}
@@ -137,7 +137,7 @@ export default function HeroSection() {
                     <button
                         type="button"
                         onClick={() => goToSlide(2)}
-                        className={`cursor-pointer text-[1vw] transition-opacity duration-300 ${activeIndex === 2 ? "opacity-100" : "opacity-50"
+                        className={`cursor-pointer text-sm lg:text-[1vw] transition-opacity duration-300 ${activeIndex === 2 ? "opacity-100" : "opacity-50"
                             }`}
                         aria-label="Go to slide 3"
                         aria-current={activeIndex === 2 ? "true" : undefined}

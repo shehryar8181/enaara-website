@@ -12,10 +12,6 @@ function NavLink({ item, pathname }) {
             aria-current={isActive ? "page" : undefined}
         >
             <span
-                className={`h-[0.35vw] w-[0.35vw] min-h-[4px] min-w-[4px] shrink-0 rounded-full bg-primary transition-all duration-300 ${isActive ? "scale-100 opacity-100" : "scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100"}`}
-                aria-hidden="true"
-            />
-            <span
                 className={`text-[1vw] tracking-wide transition-all duration-300 group-hover:translate-x-[0.15vw] group-hover:text-primary ${isActive ? "text-primary" : "text-white"}`}
             >
                 {item.label}
@@ -30,7 +26,7 @@ function NavLink({ item, pathname }) {
 
 export default function DesktopNav({ pathname }) {
     return (
-        <div className="hidden items-center justify-between lg:flex container mx-auto max-w-[90%]">
+        <div className="hidden items-center justify-between lg:flex mx-auto max-w-[95%] lg:max-w-[90%]">
             <ul className="flex flex-1 items-center gap-[3vw]">
                 {leftLinks.map((item) => (
                     <li key={item.label}>
