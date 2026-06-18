@@ -5,7 +5,7 @@ export default function AboutSection() {
     return (
         <section className="container mx-auto max-w-[95%] lg:max-w-[90%] pt-25 lg:pt-[10vw] relative">
             <div className="flex flex-col lg:flex-row items-center justify-center lg:gap-[15vw] gap-10">
-                <div className="absolute top-[58%] lg:top-[38.5vw] -translate-y-1/2 left-0 lg:left-[18vw]">
+                <div className="absolute top-[50%] lg:top-[38.5vw] -translate-y-1/2 left-0 lg:left-[18vw]">
                     <h2 className="font-bold mb-0">
                         About The <br /> <span>Enaara</span> Group
                     </h2>

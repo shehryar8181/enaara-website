@@ -36,7 +36,7 @@ export default function Button({
         </svg>
     );
 
-    const styles = `inline-flex cursor-pointer items-center justify-center gap-[0.6vw] py-2 px-3 lg:px-[1.3vw] lg:py-[0.6vw] lg:text-[1vw] text-[12px]! leading-none font-normal lg:font-medium transition-all disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${className}`;
+    const styles = `inline-flex cursor-pointer items-center justify-center gap-2 lg:gap-[0.6vw] py-2 px-3 lg:px-[1.3vw] lg:py-[0.6vw] text-[12px] lg:text-[1vw] leading-none font-normal lg:font-medium transition-all disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${className}`;
 
     const content = (
         <>

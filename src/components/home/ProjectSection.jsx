@@ -10,14 +10,14 @@ const PROJECTS = [
         overlayImage: "/msr-2.png",
     },
     {
-        title: ["Madison", "Square Mall Rawalpindi"],
+        title: ["Madison", "Square Mall Lahore"],
         description:
             "A fully operational retail shopping mall located in the heart of Saddar, Rawalpindi.",
         image: "/msl-1.png",
         overlayImage: "/msl-2.png",
     },
     {
-        title: ["Madison", "Square Mall Rawalpindi"],
+        title: ["The", "Enaara Hotels"],
         description:
             "A fully operational retail shopping mall located in the heart of Saddar, Rawalpindi.",
         image: "/hotel-1.png",
@@ -31,7 +31,7 @@ function ProjectContent({ title, description, className = "" }) {
             <h3 className="font-bold mb-0">
                 {title[0]} <br /> {title[1]}
             </h3>
-            <p className="mb-[1vw]! mt-[0.5vw]!">{description}</p>
+            <p className="mb-4! mt-2! lg:mb-[1vw]! lg:mt-[0.5vw]!">{description}</p>
             <Button variant="primary">Read More</Button>
         </div>
     );
@@ -65,8 +65,8 @@ function ProjectImages({ image, overlayImage, title, reversed = false, className
 
 export default function ProjectSection() {
     return (
-        <section className="mx-auto overflow-hidden py-16 lg:py-0">
-            <div className="max-w-[90%] lg:max-w-[90%] mx-auto">
+        <section className="mx-auto overflow-hidden">
+            <div className="max-w-[95%] lg:max-w-[90%] mx-auto">
                 <h2 className="font-bold mb-0">
                     <span>Enaara’s</span> developments
                 </h2>
@@ -75,7 +75,7 @@ export default function ProjectSection() {
                 </p>
             </div>
 
-            <article className="flex flex-col gap-6 max-w-[95%] lg:max-w-[95%] mx-auto mt-10 lg:mx-0 lg:flex-row lg:gap-[3vw] lg:ml-[7vw] lg:mt-[5vw]">
+            <article className="flex flex-col gap-6 max-w-[95%] lg:max-w-[95%] mx-auto mt-18 lg:mx-0 lg:flex-row lg:gap-[3vw] lg:ml-[7vw] lg:mt-[5vw]">
                 <div className="hidden lg:block w-px shrink-0 self-stretch bg-primary" aria-hidden="true" />
 
                 <div>

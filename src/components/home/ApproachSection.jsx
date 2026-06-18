@@ -61,11 +61,11 @@ function ApproachItem({ item, index, isActive, onToggle }) {
                 type="button"
                 onClick={onToggle}
                 aria-expanded={isActive}
-                className="flex w-full cursor-pointer items-center justify-between gap-[4vw] py-[2.5vw] text-left transition-opacity duration-300 hover:opacity-80"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left transition-opacity duration-300 hover:opacity-80 lg:gap-[4vw] lg:py-[2.5vw]"
             >
-                <h4>{number}.</h4>
-                <div className="flex items-center justify-between w-[45%]">
-                    <h4 className="flex-1 font-bold text-white">{item.title}</h4>
+                <h4 className="shrink-0">{number}.</h4>
+                <div className="flex min-w-0 flex-1 items-center justify-between gap-4 lg:w-[45%] lg:flex-none">
+                    <h4 className="flex-1 font-normal! lg:font-bold text-white">{item.title}</h4>
                     <ArrowIcon active={isActive} />
                 </div>
             </button>
@@ -77,8 +77,8 @@ function ApproachItem({ item, index, isActive, onToggle }) {
             >
                 <div className="overflow-hidden">
                     <div
-                        className={`grid grid-cols-[1fr_1.1fr] gap-[7.5vw] pb-[3vw] pl-[5.2vw] transition-all duration-500 ease-in-out ${
-                            isActive ? "translate-y-0 opacity-100" : "translate-y-[-1vw] opacity-0"
+                        className={`grid grid-cols-1 gap-6 pb-6 transition-all duration-500 ease-in-out lg:grid-cols-[1fr_1.1fr] lg:gap-[7.5vw] lg:pb-[3vw] lg:pl-[5.2vw] ${
+                            isActive ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0 lg:translate-y-[-1vw]"
                         }`}
                     >
                         <div className="border border-primary">
@@ -87,11 +87,11 @@ function ApproachItem({ item, index, isActive, onToggle }) {
                                 alt={item.title}
                                 width={600}
                                 height={400}
-                                className="h-[22vw] w-full object-cover"
+                                className="h-48 w-full object-cover sm:h-56 lg:h-[22vw]"
                             />
                         </div>
 
-                        <div className="flex flex-col justify-center gap-[1.5vw]">
+                        <div className="flex flex-col justify-center gap-4 lg:gap-[1.5vw]">
                             <p>{item.description}</p>
                             <p>{item.detail}</p>
                         </div>
@@ -106,13 +106,13 @@ export default function ApproachSection() {
     const [activeIndex, setActiveIndex] = useState(0);
 
     return (
-        <section className="bg-black pt-[10vw]">
-            <div className="container mx-auto max-w-[90%]">
+        <section className="bg-black pt-16 lg:pt-[10vw]">
+            <div className="container mx-auto max-w-[95%] lg:max-w-[90%]">
                 <h2 className="font-bold mb-0">
                     <span>Enaara’s</span> Approach <br /> & Philosophy
                 </h2>
 
-                <div className="mt-[5vw] border-t border-white/20">
+                <div className="mt-10 border-t border-white/20 lg:mt-[5vw]">
                     {APPROACH_ITEMS.map((item, index) => (
                         <ApproachItem
                             key={item.title}
