@@ -172,6 +172,25 @@ p {
   will-change: transform;
 }
 
+.result-cards-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) rgba(255, 255, 255, 0.12);
+}
+
+.result-cards-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.result-cards-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+.result-cards-scroll::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 999px;
+}
+
 
 @media (max-width: 1024px) {
   h1 {

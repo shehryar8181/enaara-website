@@ -24,24 +24,31 @@ const sideNews = [
 
 export default function LatestNews() {
     return (
-        <section className="pt-[10vw]">
-            <div className="flex items-center justify-between mx-auto max-w-[90%]">
-                <h2 className="font-bold mb-0">
+        <section className="pt-16 lg:pt-[10vw]">
+            <div className="mx-auto flex max-w-[95%] lg:max-w-[90%] flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+                <h2 className="mb-0 font-bold">
                     <span>Latest</span> News & Insights
                 </h2>
                 <Button variant="primary">Read More</Button>
             </div>
 
-            <div className="mt-[3vw] flex gap-[2.5vw] items-stretch mr-[10vw]">
-                <div className="relative w-[64%] border border-primary">
-                    <Image src="/msr-2.png" alt="Latest News" width={1000} height={700} className="w-full h-[32vw] object-cover" />
+            <div className="mx-auto mt-8 flex max-w-[95%] flex-col gap-8 lg:mt-[3vw] lg:mr-[10vw] lg:max-w-none lg:flex-row lg:gap-[2.5vw] lg:items-stretch">
+                <div className="relative w-full border border-primary lg:w-[64%]">
+                    <Image
+                        src="/msr-2.png"
+                        alt="Latest News"
+                        width={1000}
+                        height={700}
+                        className="h-56 w-full object-cover sm:h-72 lg:h-[32vw]"
+                    />
                     <div
-                        className="absolute bottom-0 left-0 w-full h-full flex flex-col justify-end p-[2vw]"
+                        className="absolute bottom-0 left-0 flex h-full w-full flex-col justify-end p-4 lg:p-[2vw]"
                         style={{
-                            background: "linear-gradient(360deg, #000000 0%, rgba(0, 0, 0, 0.92) 37.98%, rgba(0, 0, 0, 0) 93.27%)",
+                            background:
+                                "linear-gradient(360deg, #000000 0%, rgba(0, 0, 0, 0.92) 37.98%, rgba(0, 0, 0, 0) 93.27%)",
                         }}
                     >
-                        <h4 className="font-light! mb-0 text-primary">
+                        <h4 className="mb-0 font-light! text-primary">
                             The Aurora Sky-Gardens: Reaching Structural Completion in The Financial District
                         </h4>
                         <p className="mb-[1vw]! mt-[0.5vw]!">
@@ -55,14 +62,19 @@ export default function LatestNews() {
                     </div>
                 </div>
 
-                <div className="w-[36%] flex flex-col justify-between">
+                <div className="flex w-full flex-col justify-between gap-6 lg:w-[36%] lg:gap-0">
                     {sideNews.map((item) => (
-                        <article key={item.id} className="pl-[2vw] border-l border-primary/70 py-[0.3vw]">
-                            <p className="text-primary! text-[0.85vw] mb-[0.9vw]!">{item.category}</p>
-                            <h5 className="mb-[0.8vw]! leading-[1.15] text-[1.2vw] font-normal text-secondary">
+                        <article
+                            key={item.id}
+                            className="border-l border-primary/70 py-3 pl-4 lg:py-[0.3vw] lg:pl-[2vw]"
+                        >
+                            <p className="mb-2 text-xs text-primary! lg:mb-[0.9vw]! lg:text-[0.85vw]">
+                                {item.category}
+                            </p>
+                            <h5 className="mb-2 text-base font-normal leading-[1.15] text-secondary lg:mb-[0.8vw]! lg:text-[1.2vw]">
                                 {item.title}
                             </h5>
-                            <p className="text-white/55! text-[1vw]">{item.date}</p>
+                            <p className="text-sm text-white/55! lg:text-[1vw]">{item.date}</p>
                         </article>
                     ))}
                 </div>

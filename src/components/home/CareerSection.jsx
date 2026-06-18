@@ -3,9 +3,19 @@ import Button from "../ui/Button";
 
 export default function CareerSection() {
     return (
-        <section className="pt-[10vw] pb-[8vw]">
+        <section className="pt-16 pb-16 lg:pt-[10vw] lg:pb-[8vw]">
             <div className="relative">
-                <div className="absolute bottom-[-20%] left-[5%] z-10 flex w-[50%] flex-col gap-[1.5vw] justify-center bg-primary p-[3.5vw]">
+                <div className="relative flex h-56 w-full items-stretch sm:h-92 lg:h-[39vw] lg:justify-end">
+                    <Image
+                        src="/msr-1.png"
+                        alt="Career at Enaara Group"
+                        width={1400}
+                        height={900}
+                        className="h-full w-full object-cover lg:w-[65%]"
+                    />
+                </div>
+
+                <div className="relative z-10 mx-auto mt-0 flex w-full flex-col gap-4 bg-primary p-6 lg:absolute lg:bottom-[-20%] lg:left-[5%] lg:mt-0 lg:w-[50%] lg:gap-[1.5vw] lg:justify-center lg:p-[3.5vw]">
                     <h2 className="text-black!">
                         Career At <br />
                         Enaara Group
@@ -20,20 +30,8 @@ export default function CareerSection() {
                     </p>
 
                     <div>
-                        <Button variant="secondary">
-                            APPLY NOW
-                        </Button>
+                        <Button variant="secondary">APPLY NOW</Button>
                     </div>
-                </div>
-
-                <div className="relative flex-1 h-[39vw] flex items-center justify-end">
-                    <Image
-                        src="/msr-1.png"
-                        alt="Career at Enaara Group"
-                        width={1400}
-                        height={900}
-                        className="h-full w-[65%] object-cover"
-                    />
                 </div>
             </div>
         </section>

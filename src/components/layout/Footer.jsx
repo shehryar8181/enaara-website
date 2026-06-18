@@ -27,13 +27,13 @@ const legalLinks = [
 ];
 
 const linkClassName =
-    "group inline-flex items-center gap-[0.2vw] text-[1vw] text-secondary! transition-all duration-300 hover:text-primary!";
+    "group inline-flex items-center gap-1 text-sm text-secondary! transition-all duration-300 hover:text-primary! lg:gap-[0.2vw] lg:text-[1vw]";
 
 function FooterLink({ item }) {
     const content = (
         <>
             <span className="h-[0.4vw] w-[0.4vw] min-h-[5px] min-w-[5px] shrink-0 rounded-full bg-primary opacity-0 scale-0 transition-transform duration-300 group-hover:opacity-100 group-hover:scale-100" />
-            <span className="transition-transform duration-300 group-hover:translate-x-[0.2vw]">
+            <span className="transition-transform duration-300 group-hover:translate-x-1 lg:group-hover:translate-x-[0.2vw]">
                 {item.label}
             </span>
         </>
@@ -57,8 +57,10 @@ function FooterLink({ item }) {
 function FooterColumn({ title, items }) {
     return (
         <div>
-            <h5 className="mb-[1.2vw]! text-[1.3vw] font-medium text-white! pl-[0.4vw]">{title}</h5>
-            <ul className="flex flex-col gap-[0.9vw]">
+            <h5 className="mb-4! text-sm font-medium text-white! lg:mb-[1.2vw]! lg:pl-[0.4vw] lg:text-[1.3vw]">
+                {title}
+            </h5>
+            <ul className="flex flex-col gap-3 lg:gap-[0.9vw]">
                 {items.map((item) => (
                     <li key={item.label}>
                         <FooterLink item={item} />
@@ -71,33 +73,33 @@ function FooterColumn({ title, items }) {
 
 export default function Footer() {
     return (
-        <footer className="bg-black pt-[4vw]">
-            <div className="py-[8vw] text-center border-b border-t border-primary">
-                <h1 className="text-[6vw]! leading-none font-extrabold! uppercase">
+        <footer className="bg-black pt-8 lg:pt-[4vw]">
+            <div className="border-b border-t border-primary py-12 text-center lg:py-[8vw]">
+                <h1 className="text-3xl! leading-none font-extrabold! uppercase sm:text-4xl! lg:text-[6vw]!">
                     Illuminating <br /> Urban Legacy
                 </h1>
             </div>
 
-            {/* <div className="mx-auto max-w-[95%] border-t border-primary" /> */}
-
-            <div className="mx-auto flex items-start justify-between max-w-[90%] gap-[2vw] py-[8vw]">
-                <div>
+            <div className="mx-auto flex max-w-[90%] flex-col gap-10 py-12 lg:flex-row lg:items-start lg:justify-between lg:gap-[2vw] lg:py-[8vw]">
+                <div className="w-full lg:w-auto">
                     <Image
                         src="/gold-logo.png"
                         alt="Enaara"
                         width={220}
                         height={80}
-                        className="mb-[1.2vw] w-[11vw] min-w-[120px]"
+                        className="mb-4 w-32 lg:mb-[1.2vw] lg:w-[11vw] lg:min-w-[120px]"
                     />
-                    <p className="max-w-[20vw] text-secondary!">
+                    <p className="max-w-full text-secondary! lg:max-w-[20vw]">
                         We Leverage Market Insight To Secure Prime Real Estate, Ensuring Resilient Growth And Performance For Our Partners.
                     </p>
                 </div>
 
-                <FooterColumn title="Quick Links" items={quickLinks} />
-                <FooterColumn title="Project Links" items={projectLinks} />
-                <FooterColumn title="Contact Details" items={contactDetails} />
-                <FooterColumn title="Legal Info" items={legalLinks} />
+                <div className="grid w-full grid-cols-2 gap-8 lg:contents">
+                    <FooterColumn title="Quick Links" items={quickLinks} />
+                    <FooterColumn title="Project Links" items={projectLinks} />
+                    <FooterColumn title="Contact Details" items={contactDetails} />
+                    <FooterColumn title="Legal Info" items={legalLinks} />
+                </div>
             </div>
         </footer>
     );

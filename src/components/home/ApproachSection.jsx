@@ -61,7 +61,7 @@ function ApproachItem({ item, index, isActive, onToggle }) {
                 type="button"
                 onClick={onToggle}
                 aria-expanded={isActive}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left transition-opacity duration-300 hover:opacity-80 lg:gap-[4vw] lg:py-[2.5vw]"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 py-8 text-left transition-opacity duration-300 hover:opacity-80 lg:gap-[4vw] lg:py-[2.5vw]"
             >
                 <h4 className="shrink-0">{number}.</h4>
                 <div className="flex min-w-0 flex-1 items-center justify-between gap-4 lg:w-[45%] lg:flex-none">
