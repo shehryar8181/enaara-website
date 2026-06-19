@@ -24,7 +24,7 @@ const sideNews = [
 
 export default function LatestNews() {
     return (
-        <section className="pt-16 lg:pt-[10vw]">
+        <section className="pt-30 lg:pt-[10vw]">
             <div className="mx-auto flex max-w-[95%] lg:max-w-[90%] flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                 <h2 className="mb-0 font-bold">
                     <span>Latest</span> News & Insights
@@ -39,7 +39,7 @@ export default function LatestNews() {
                         alt="Latest News"
                         width={1000}
                         height={700}
-                        className="h-56 w-full object-cover sm:h-72 lg:h-[32vw]"
+                        className="h-76 w-full object-cover sm:h-72 lg:h-[32vw]"
                     />
                     <div
                         className="absolute bottom-0 left-0 flex h-full w-full flex-col justify-end p-4 lg:p-[2vw]"

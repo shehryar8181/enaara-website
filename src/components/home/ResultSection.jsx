@@ -43,7 +43,7 @@ export default function ResultSection() {
     }, []);
 
     return (
-        <section className="container mx-auto max-w-[95%] pt-16 lg:max-w-[90%] lg:pt-[10vw]">
+        <section className="container mx-auto max-w-[95%] pt-30 lg:max-w-[90%] lg:pt-[10vw]">
             <h2 className="mb-0 font-bold">
                 The Results and <br /> <span>Impact</span>
             </h2>

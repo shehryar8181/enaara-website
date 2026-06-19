@@ -68,9 +68,26 @@ h1 {
   letter-spacing: 1px;
 
   span {
-    font-size: 3.125vw;
+    font-size: 3.646vw;
+    font-weight: 500 !important;
     color: var(--primary);
   }
+
+  &.hero-title span {
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+  }
+
+  &.hero-title > span:first-child > span {
+    font-size: 3.646vw;
+    font-weight: 500 !important;
+    color: var(--primary);
+  }
+}
+
+.hero-word-inner, .anim-word {
+  transform: translateY(100%);
 }
 
 h2 {
@@ -80,8 +97,20 @@ h2 {
 
   span {
     font-size: 3.646vw;
-    color: var(--primary);
+    /* color: var(--primary); */
   }
+
+  /* & span {
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+  }
+
+  & > span:first-child > span {
+    font-size: 3.646vw;
+    font-weight: 500 !important;
+    color: var(--primary);
+  } */
 }
 
 h3 {
@@ -203,6 +232,16 @@ p {
       font-size: 34px;
       color: var(--primary);
     }
+
+    &.hero-title span {
+      font-size: inherit;
+      color: inherit;
+    }
+
+    &.hero-title > span:first-child > span {
+      font-size: 34px;
+      color: var(--primary);
+    }
   }
 
   h2 {
@@ -212,7 +251,7 @@ p {
 
     span {
       font-size: 30px;
-      color: var(--primary);
+      /* color: var(--primary); */
     }
   }
 

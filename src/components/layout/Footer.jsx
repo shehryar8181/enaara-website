@@ -75,7 +75,7 @@ export default function Footer() {
     return (
         <footer className="bg-black pt-8 lg:pt-[4vw]">
             <div className="border-b border-t border-primary py-12 text-center lg:py-[8vw]">
-                <h1 className="text-3xl! leading-none font-extrabold! uppercase sm:text-4xl! lg:text-[6vw]!">
+                <h1 className="text-4xl! leading-none font-extrabold! uppercase sm:text-4xl! lg:text-[6vw]!">
                     Illuminating <br /> Urban Legacy
                 </h1>
             </div>

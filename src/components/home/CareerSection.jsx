@@ -3,9 +3,9 @@ import Button from "../ui/Button";
 
 export default function CareerSection() {
     return (
-        <section className="pt-16 pb-16 lg:pt-[10vw] lg:pb-[8vw]">
+        <section className="pt-30 pb-16 lg:pt-[10vw] lg:pb-[8vw]">
             <div className="relative">
-                <div className="relative flex h-56 w-full items-stretch sm:h-92 lg:h-[39vw] lg:justify-end">
+                <div className="relative flex h-76 w-full items-stretch sm:h-92 lg:h-[39vw] lg:justify-end">
                     <Image
                         src="/msr-1.png"
                         alt="Career at Enaara Group"

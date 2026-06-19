@@ -106,7 +106,7 @@ export default function ApproachSection() {
     const [activeIndex, setActiveIndex] = useState(0);
 
     return (
-        <section className="bg-black pt-16 lg:pt-[10vw]">
+        <section className="bg-black pt-30 lg:pt-[10vw]">
             <div className="container mx-auto max-w-[95%] lg:max-w-[90%]">
                 <h2 className="font-bold mb-0">
                     <span>Enaara’s</span> Approach <br /> & Philosophy

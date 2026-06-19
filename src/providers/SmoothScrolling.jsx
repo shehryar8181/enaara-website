@@ -1,10 +1,20 @@
 'use client';
 
 import { Suspense, useEffect, useRef } from 'react';
-import { ReactLenis } from 'lenis/react';
+import { ReactLenis, useLenis } from 'lenis/react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+function ScrollTriggerSync() {
+    useLenis(() => {
+        ScrollTrigger.update();
+    });
+
+    return null;
+}
 
 function LenisScrollReset({ lenisRef }) {
     const pathname = usePathname();
@@ -33,11 +43,12 @@ export default function SmoothScroll({ children }) {
                 direction: 'vertical',
                 gestureDirection: 'vertical',
                 smoothWave: true,
-                syncTouch: true,
+                syncTouch: false,
             }}
         >
             <Suspense fallback={null}>
                 <LenisScrollReset lenisRef={lenisRef} />
+                <ScrollTriggerSync />
             </Suspense>
             {children}
         </ReactLenis>
