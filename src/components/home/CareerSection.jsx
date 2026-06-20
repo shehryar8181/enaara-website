@@ -85,7 +85,7 @@ export default function CareerSection() {
                             />
 
                             <div>
-                                <Button variant="secondary">APPLY NOW</Button>
+                                <Button variant="secondary" href="/career">APPLY NOW</Button>
                             </div>
                         </div>
                     </div>

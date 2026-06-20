@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import ParallaxImage from "../ui/ParallaxImage";
+import ScrollRevealText from "../ui/ScrollRevealText";
 
 const TABS = [
     {
@@ -31,9 +32,10 @@ export default function VisionMission() {
     return (
         <section className="pt-[10vw] pb-[8vw]">
             <div className="relative">
-                <div className="absolute top-1/2 -translate-y-1/2 left-[5%] z-10 flex w-[45%] flex-col gap-[2vw] justify-center bg-primary p-[5vw]">
+                <div className="absolute top-1/2 left-[5%] z-10 flex w-[45%] -translate-y-1/2 flex-col justify-center gap-[2vw] bg-primary p-[5vw]">
                     <h2 className="text-black!">
-                        Our Mission, Vision <br /> and Purpose
+                        <ScrollRevealText text="Our Mission, Vision" as="span" className="block" />
+                        <ScrollRevealText text="and Purpose" as="span" className="block" />
                     </h2>
 
                     <div className="flex gap-[1.5vw]">
@@ -57,16 +59,20 @@ export default function VisionMission() {
                         })}
                     </div>
 
-                    <p className="text-black! text-[1vw]! leading-[140%]!">{activeContent}</p>
+                    <ScrollRevealText
+                        key={activeTab}
+                        as="p"
+                        text={activeContent}
+                        className="text-[1vw]! leading-[140%]! text-black!"
+                    />
                 </div>
 
-                <div className="relative flex-1 h-[39vw] flex items-center justify-end">
-                    <Image
+                <div className="relative flex h-[39vw] flex-1 items-center justify-end">
+                    <ParallaxImage
                         src="/msr-1.png"
                         alt="Enaara development"
-                        width={1400}
-                        height={900}
-                        className="h-full w-[65%] object-cover"
+                        className="h-full w-[65%]"
+                        sizes="65vw"
                     />
                 </div>
             </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Button from "../ui/Button";
 import ParallaxImage from "../ui/ParallaxImage";
 import ScrollRevealText from "../ui/ScrollRevealText";
@@ -31,7 +32,7 @@ const sideNews = [
 
 function SideNewsItem({ item }) {
     return (
-        <article className="border-l border-primary/70 py-3 pl-4 lg:py-[0.3vw] lg:pl-[2vw]">
+        <Link href="/news-events" className="block border-l border-primary/70 py-3 pl-4 transition-opacity hover:opacity-80 lg:py-[0.3vw] lg:pl-[2vw]">
             <ScrollRevealText
                 as="p"
                 text={item.category}
@@ -47,7 +48,7 @@ function SideNewsItem({ item }) {
                 text={item.date}
                 className="text-sm text-white/55! lg:text-[1vw]"
             />
-        </article>
+        </Link>
     );
 }
 
@@ -62,7 +63,7 @@ export default function LatestNews() {
                         highlightWords={["Latest"]}
                     />
                 </h2>
-                <Button variant="primary">Read More</Button>
+                <Button variant="primary" href="/news-events">Read More</Button>
             </div>
 
             <div className="mx-auto mt-8 flex max-w-[95%] flex-col gap-8 lg:mt-[3vw] lg:mr-[10vw] lg:max-w-none lg:flex-row lg:gap-[2.5vw] lg:items-stretch">
@@ -91,7 +92,7 @@ export default function LatestNews() {
                             className="mb-[1vw]! mt-[0.5vw]!"
                         />
                         <div>
-                            <Button variant="outline" showIcon={false} className="px-1!">
+                            <Button variant="outline" showIcon={false} className="px-1!" href="/news-events">
                                 Read More
                             </Button>
                         </div>

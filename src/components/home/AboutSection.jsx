@@ -21,7 +21,7 @@ export default function AboutSection() {
                         className="mb-4! mt-2! lg:mb-[1vw]! lg:mt-[0.5vw]!"
                     />
                     
-                    <Button variant="primary">Read More</Button>
+                    <Button variant="primary" href="/about">Read More</Button>
                 </div>
 
                 <div className="max-w-[70%] lg:max-w-[50vw] ml-26 lg:ml-[30vw]">

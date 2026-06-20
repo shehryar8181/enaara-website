@@ -1,14 +1,20 @@
-import Image from "next/image";
 import Button from "../ui/Button";
+import ParallaxImage from "../ui/ParallaxImage";
+import ScrollRevealText from "../ui/ScrollRevealText";
 import { getRelatedProjects } from "@/lib/projects";
 
-function ProjectContent({ slug, title, description }) {
+function ProjectContent({ slug, title, description, className = "" }) {
     return (
-        <div>
-            <h3 className="font-bold mb-0">
-                {title[0]} <br /> {title[1]}
+        <div className={className}>
+            <h3 className="mb-0 font-bold">
+                <ScrollRevealText text={title[0]} as="span" className="block" />
+                <ScrollRevealText text={title[1]} as="span" className="block" />
             </h3>
-            <p className="mb-[1vw]! mt-[0.5vw]!">{description}</p>
+            <ScrollRevealText
+                as="p"
+                text={description}
+                className="mb-4! mt-2! lg:mb-[1vw]! lg:mt-[0.5vw]!"
+            />
             <Button variant="primary" href={`/projects/${slug}`}>
                 Read More
             </Button>
@@ -16,28 +22,32 @@ function ProjectContent({ slug, title, description }) {
     );
 }
 
-function ProjectImages({ image, overlayImage, title, reversed = false }) {
+function ProjectImages({ image, overlayImage, title, reversed = false, className = "" }) {
     const alt = title.join(" ");
 
     return (
-        <div className="relative">
-            <Image
+        <div className={`relative w-full pb-16 lg:w-auto lg:pb-0 ${className}`}>
+            <ParallaxImage
                 src={image}
                 alt={alt}
-                width={500}
-                height={500}
-                className="w-[55vw] h-[40vw] object-cover"
+                className="h-56 w-[80%] sm:h-72 lg:h-[40vw] lg:w-[53.3vw]"
+                sizes="(max-width: 1024px) 80vw, 55vw"
             />
-            <Image
-                src={overlayImage}
-                alt={alt}
-                width={500}
-                height={500}
-                aria-hidden="true"
-                className={`w-[45vw] h-[25vw] absolute top-[50%] object-cover ${
-                    reversed ? "right-[-69%]" : "left-[-67%]"
-                }`}
-            />
+            {overlayImage ? (
+                <div
+                    className={`absolute top-[50%] right-0 h-36 w-[65%] sm:h-44 lg:h-[25vw] lg:w-[45vw] ${
+                        reversed ? "lg:right-[-69%] lg:left-auto" : "lg:left-[-67%]"
+                    }`}
+                >
+                    <ParallaxImage
+                        src={overlayImage}
+                        alt=""
+                        speed={20}
+                        className="h-full w-full"
+                        sizes="(max-width: 1024px) 65vw, 45vw"
+                    />
+                </div>
+            ) : null}
         </div>
     );
 }
@@ -50,18 +60,23 @@ export default function RelatedProjectsSection({ project }) {
     }
 
     return (
-        <section className="mx-auto overflow-hidden pb-[10vw] pt-[10vw]">
-            <div className="mx-auto max-w-[90%]">
-                <h2 className="mb-0 font-bold">
-                    <span>Related</span> Projects
-                </h2>
-                <p className="mb-0! mt-[0.5vw]! opacity-60">
-                    Explore more developments from the Enaara portfolio.
-                </p>
+        <section className="mx-auto overflow-hidden pb-10 pt-10 lg:pb-[10vw] lg:pt-[10vw]">
+            <div className="mx-auto max-w-[95%] lg:max-w-[90%]">
+                <ScrollRevealText
+                    as="h2"
+                    text="Related Projects"
+                    highlightWords={["Related"]}
+                    className="mb-0 font-bold"
+                />
+                <ScrollRevealText
+                    as="p"
+                    text="Explore more developments from the Enaara portfolio."
+                    className="mb-0! mt-2! opacity-60 lg:mt-[0.5vw]!"
+                />
             </div>
 
-            <article className="ml-[7vw] mt-[5vw] flex gap-[3vw]">
-                <div className="w-px shrink-0 self-stretch bg-primary" aria-hidden="true" />
+            <article className="mx-auto mt-10 flex max-w-[95%] flex-col gap-6 lg:mx-0 lg:mt-[5vw] lg:ml-[7vw] lg:max-w-[95%] lg:flex-row lg:gap-[3vw]">
+                <div className="hidden w-px shrink-0 self-stretch bg-primary lg:block" aria-hidden="true" />
 
                 <div>
                     {relatedProjects.map((relatedProject, index) => {
@@ -71,19 +86,19 @@ export default function RelatedProjectsSection({ project }) {
                         return (
                             <div
                                 key={relatedProject.slug}
-                                className={`mt-[2vw] flex gap-[3vw] ${isLast ? "" : "mb-[15vw]"}`}
+                                className={`flex flex-col gap-6 lg:flex-row lg:gap-[3vw] lg:mt-[2vw] ${
+                                    isLast ? "mb-0" : "mb-20 lg:mb-[15vw]"
+                                }`}
                             >
-                                {reversed ? (
-                                    <>
-                                        <ProjectImages {...relatedProject} reversed />
-                                        <ProjectContent {...relatedProject} />
-                                    </>
-                                ) : (
-                                    <>
-                                        <ProjectContent {...relatedProject} />
-                                        <ProjectImages {...relatedProject} />
-                                    </>
-                                )}
+                                <ProjectContent
+                                    {...relatedProject}
+                                    className={reversed ? "lg:order-2" : undefined}
+                                />
+                                <ProjectImages
+                                    {...relatedProject}
+                                    reversed={reversed}
+                                    className={reversed ? "lg:order-1" : undefined}
+                                />
                             </div>
                         );
                     })}

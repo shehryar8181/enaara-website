@@ -1,23 +1,26 @@
-import Image from "next/image";
+import ParallaxImage from "../ui/ParallaxImage";
 
 const GALLERY_ROWS = [
-    { count: 2, height: "h-[30vw]" },
-    { count: 3, height: "h-[30vw]" },
-    { count: 2, height: "h-[30vw]" },
-    { count: 1, height: "h-[40vw]" },
+    { count: 2, height: "h-48 lg:h-[30vw]" },
+    { count: 3, height: "h-48 lg:h-[30vw]" },
+    { count: 2, height: "h-48 lg:h-[30vw]" },
+    { count: 1, height: "h-56 lg:h-[40vw]" },
 ];
+
+function getGridClass(count) {
+    if (count === 1) return "grid-cols-1";
+    if (count === 2) return "grid-cols-1 sm:grid-cols-2";
+    return "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
+}
 
 function GalleryImage({ src, alt, className }) {
     return (
-        <div className={`relative overflow-hidden ${className}`}>
-            <Image
-                src={src}
-                alt={alt}
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 50vw, 33vw"
-            />
-        </div>
+        <ParallaxImage
+            src={src}
+            alt={alt}
+            className={`w-full ${className}`}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        />
     );
 }
 
@@ -32,8 +35,8 @@ export default function GallerySection({ project }) {
     let imageIndex = 0;
 
     return (
-        <section className="bg-black pt-[10vw]">
-            <div className="mx-auto flex max-w-[90%] flex-col gap-[0.8vw]">
+        <section className="bg-black pt-10 lg:pt-[10vw]">
+            <div className="mx-auto flex max-w-[95%] flex-col gap-2 lg:max-w-[90%] lg:gap-[0.8vw]">
                 {GALLERY_ROWS.map((row, rowIndex) => {
                     const images = gallery.slice(imageIndex, imageIndex + row.count);
                     imageIndex += row.count;
@@ -41,7 +44,7 @@ export default function GallerySection({ project }) {
                     return (
                         <div
                             key={rowIndex}
-                            className={`grid gap-[0.8vw] ${row.count === 1 ? "grid-cols-1" : row.count === 2 ? "grid-cols-2" : "grid-cols-3"}`}
+                            className={`grid gap-2 lg:gap-[0.8vw] ${getGridClass(row.count)}`}
                         >
                             {images.map((src, index) => (
                                 <GalleryImage

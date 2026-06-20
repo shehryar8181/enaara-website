@@ -4,6 +4,7 @@ import ScrollRevealText from "../ui/ScrollRevealText";
 
 const PROJECTS = [
     {
+        slug: "madison-square-rawalpindi",
         title: ["Madison", "Square Mall Rawalpindi"],
         description:
             "A fully operational retail shopping mall located in the heart of Saddar, Rawalpindi.",
@@ -11,6 +12,7 @@ const PROJECTS = [
         overlayImage: "/msr-2.png",
     },
     {
+        slug: "madison-square-lahore",
         title: ["Madison", "Square Mall Lahore"],
         description:
             "A fully operational retail shopping mall located in the heart of Saddar, Rawalpindi.",
@@ -18,6 +20,7 @@ const PROJECTS = [
         overlayImage: "/msl-2.png",
     },
     {
+        slug: "madison-square-offices",
         title: ["The", "Enaara Hotels"],
         description:
             "A fully operational retail shopping mall located in the heart of Saddar, Rawalpindi.",
@@ -26,7 +29,7 @@ const PROJECTS = [
     },
 ];
 
-function ProjectContent({ title, description, className = "" }) {
+function ProjectContent({ slug, title, description, className = "" }) {
     return (
         <div className={className}>
             <h3 className="font-bold mb-0">
@@ -38,7 +41,7 @@ function ProjectContent({ title, description, className = "" }) {
                 text={description}
                 className="mb-4! mt-2! lg:mb-[1vw]! lg:mt-[0.5vw]!"
             />
-            <Button variant="primary">Read More</Button>
+            <Button variant="primary" href={`/projects/${slug}`}>Read More</Button>
         </div>
     );
 }
@@ -98,7 +101,7 @@ export default function ProjectSection() {
 
                         return (
                             <div
-                                key={index}
+                                key={project.slug}
                                 className={`flex flex-col gap-6 lg:flex-row lg:gap-[3vw] lg:mt-[2vw] ${isLast ? "mb-16 lg:mb-[8vw]" : "mb-20 lg:mb-[15vw]"}`}
                             >
                                 <ProjectContent
@@ -115,7 +118,7 @@ export default function ProjectSection() {
                     })}
 
                     <div className="flex items-center justify-center">
-                        <Button variant="primary">View all Projects</Button>
+                        <Button variant="primary" href="/projects">View all Projects</Button>
                     </div>
                 </div>
             </article>

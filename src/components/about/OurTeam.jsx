@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ScrollRevealText from "../ui/ScrollRevealText";
 
 const TEAM_MEMBERS = [
     { name: "Lorem Ipsum", role: "Chief Executive Officer", image: "/about-section.png" },
@@ -33,17 +34,25 @@ export default function OurTeam() {
         <section className="pt-[10vw] pb-[5vw] overflow-hidden">
             <div className="mx-auto max-w-[90%]">
                 <h2 className="mb-[1.5vw]! leading-[95%]!">
-                    People Behind the <br /> <span>Developments</span>
+                    <ScrollRevealText text="People Behind the" as="span" className="block" />
+                    <ScrollRevealText
+                        text="Developments"
+                        as="span"
+                        className="block"
+                        highlightWords={["Developments"]}
+                    />
                 </h2>
 
-                <p className="max-w-[62vw] text-[1vw]!">
-                    At Enaara Developers, people remain central to the company&apos;s long-term vision and
-                    development philosophy.
-                </p>
-                <p className="mt-[1.2vw]! max-w-[62vw] text-[1vw]!">
-                    As the company expands its portfolio, it remains committed to creating opportunities for
-                    individuals seeking to contribute to purposeful and impactful development projects.
-                </p>
+                <ScrollRevealText
+                    as="p"
+                    text="At Enaara Developers, people remain central to the company's long-term vision and development philosophy."
+                    className="max-w-[62vw] text-[1vw]!"
+                />
+                <ScrollRevealText
+                    as="p"
+                    text="As the company expands its portfolio, it remains committed to creating opportunities for individuals seeking to contribute to purposeful and impactful development projects."
+                    className="mt-[1.2vw]! max-w-[62vw] text-[1vw]!"
+                />
             </div>
 
             <div className="mt-[3.5vw] overflow-hidden pb-[0.5vw]">

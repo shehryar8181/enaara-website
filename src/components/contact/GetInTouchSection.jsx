@@ -17,17 +17,17 @@ const CONTACT_INFO = {
 };
 
 const inputClassName =
-    "w-full border-b border-white/35 bg-transparent pb-[0.5vw] text-[1.1vw] text-white outline-none placeholder:text-white/35 focus:border-primary";
+    "w-full border-b border-white/35 bg-transparent pb-2 text-base text-white outline-none placeholder:text-white/35 focus:border-primary lg:pb-[0.5vw] lg:text-[1.1vw]";
 
 function InfoCard({ title, children, className = "" }) {
     return (
         <div
-            className={`rounded-[0.4vw] border border-white/15 bg-white/5 p-[1.5vw] ${className}`}
+            className={`rounded-lg border border-white/15 bg-white/5 p-4 lg:rounded-[0.4vw] lg:p-[1.5vw] ${className}`}
         >
-            <p className="mb-[0.8vw]! font-medium! text-white!">
+            <p className="mb-3! font-medium! text-white! lg:mb-[0.8vw]!">
                 {title}
             </p>
-            <div className="flex flex-col gap-[0.4vw] text-secondary/80!">
+            <div className="flex flex-col gap-1 text-sm text-secondary/80! lg:gap-[0.4vw] lg:text-[1vw]">
                 {children}
             </div>
         </div>
@@ -36,17 +36,17 @@ function InfoCard({ title, children, className = "" }) {
 
 export default function GetInTouchSection() {
     return (
-        <section className="mx-auto max-w-[90%] py-[10vw]">
-            <div className="flex items-start gap-[5vw]">
-                <div className="w-1/2">
-                    <h2 className="mb-[1.5vw]! font-bold">Get In Touch</h2>
+        <section className="mx-auto max-w-[95%] py-10 lg:max-w-[90%] lg:py-[10vw]">
+            <div className="flex flex-col items-start gap-10 lg:flex-row lg:gap-[5vw]">
+                <div className="w-full lg:w-1/2">
+                    <h2 className="mb-4! font-bold lg:mb-[1.5vw]!">Get In Touch</h2>
 
-                    <p className="max-w-[90%]">
+                    <p className="max-w-full lg:max-w-[90%]">
                         Our team is available to assist with corporate inquiries, development-related information, and partnership opportunities.
                     </p>
 
-                    <div className="mt-[3vw] grid grid-cols-2 gap-[1vw]">
-                        <InfoCard title="Office Address" className="col-span-2">
+                    <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-[3vw] lg:gap-[1vw]">
+                        <InfoCard title="Office Address" className="sm:col-span-2">
                             <address className="not-italic leading-[145%]!">
                                 {CONTACT_INFO.address.map((line) => (
                                     <span key={line} className="block text-secondary/80!">
@@ -80,21 +80,23 @@ export default function GetInTouchSection() {
                             ))}
                         </InfoCard>
 
-                        <InfoCard title="Business Hours" className="col-span-2">
+                        <InfoCard title="Business Hours" className="sm:col-span-2">
                             {CONTACT_INFO.hours.map((line) => (
-                                <p key={line} className="text-secondary/80!">{line}</p>
+                                <p key={line} className="text-secondary/80!">
+                                    {line}
+                                </p>
                             ))}
                         </InfoCard>
                     </div>
                 </div>
 
-                <div className="w-1/2">
+                <div className="w-full lg:w-1/2">
                     <form
-                        className="flex flex-col gap-[1.8vw]"
+                        className="flex flex-col gap-4 lg:gap-[1.8vw]"
                         onSubmit={(event) => event.preventDefault()}
                     >
-                        <label className="flex flex-col gap-[0.6vw]">
-                            <span className="text-[1.1vw] text-white/55">Full Name</span>
+                        <label className="flex flex-col gap-2 lg:gap-[0.6vw]">
+                            <span className="text-sm text-white/55 lg:text-[1.1vw]">Full Name</span>
                             <input
                                 type="text"
                                 name="fullName"
@@ -103,8 +105,8 @@ export default function GetInTouchSection() {
                             />
                         </label>
 
-                        <label className="flex flex-col gap-[0.6vw]">
-                            <span className="text-[1.1vw] text-white/55">Email Address</span>
+                        <label className="flex flex-col gap-2 lg:gap-[0.6vw]">
+                            <span className="text-sm text-white/55 lg:text-[1.1vw]">Email Address</span>
                             <input
                                 type="email"
                                 name="email"
@@ -113,8 +115,8 @@ export default function GetInTouchSection() {
                             />
                         </label>
 
-                        <label className="flex flex-col gap-[0.6vw]">
-                            <span className="text-[1.1vw] text-white/55">Phone Number</span>
+                        <label className="flex flex-col gap-2 lg:gap-[0.6vw]">
+                            <span className="text-sm text-white/55 lg:text-[1.1vw]">Phone Number</span>
                             <input
                                 type="tel"
                                 name="phone"
@@ -122,8 +124,8 @@ export default function GetInTouchSection() {
                             />
                         </label>
 
-                        <label className="flex flex-col gap-[0.6vw]">
-                            <span className="text-[1.1vw] text-white/55">Inquiry Type</span>
+                        <label className="flex flex-col gap-2 lg:gap-[0.6vw]">
+                            <span className="text-sm text-white/55 lg:text-[1.1vw]">Inquiry Type</span>
                             <input
                                 type="text"
                                 name="inquiryType"
@@ -131,8 +133,8 @@ export default function GetInTouchSection() {
                             />
                         </label>
 
-                        <label className="flex flex-col gap-[0.6vw]">
-                            <span className="text-[1.1vw] text-white/55">Message</span>
+                        <label className="flex flex-col gap-2 lg:gap-[0.6vw]">
+                            <span className="text-sm text-white/55 lg:text-[1.1vw]">Message</span>
                             <textarea
                                 name="message"
                                 rows={3}
@@ -141,7 +143,7 @@ export default function GetInTouchSection() {
                             />
                         </label>
 
-                        <div className="mt-[0.5vw]">
+                        <div className="mt-2 lg:mt-[0.5vw]">
                             <Button type="submit" variant="primary">
                                 SUBMIT NOW
                             </Button>

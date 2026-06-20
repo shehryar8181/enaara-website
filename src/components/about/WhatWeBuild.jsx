@@ -1,4 +1,5 @@
-import Image from "next/image";
+import ParallaxImage from "../ui/ParallaxImage";
+import ScrollRevealText from "../ui/ScrollRevealText";
 
 const BUILD_ITEMS = [
     {
@@ -33,20 +34,19 @@ const BUILD_ITEMS = [
 
 function BuildRow({ item }) {
     return (
-        <div className="grid grid-cols-3 items-start gap-[9vw] py-[3vw] border-b border-white/20 last:border-b-0">
-            <h4 className="text-white!">{item.title}</h4>
+        <div className="grid grid-cols-3 items-start gap-[9vw] border-b border-white/20 py-[3vw] last:border-b-0">
+            <h4 className="text-white!">
+                <ScrollRevealText text={item.title} as="span" />
+            </h4>
 
-            <p className="text-[1.2vw]!">{item.description}</p>
+            <ScrollRevealText as="p" text={item.description} className="text-[1.2vw]!" />
 
-            <div className="relative h-[14vw] w-full overflow-hidden">
-                <Image
-                    src={item.image}
-                    alt={item.alt}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 25vw"
-                />
-            </div>
+            <ParallaxImage
+                src={item.image}
+                alt={item.alt}
+                className="h-[14vw] w-full"
+                sizes="(max-width: 768px) 100vw, 25vw"
+            />
         </div>
     );
 }
@@ -54,9 +54,12 @@ function BuildRow({ item }) {
 export default function WhatWeBuild() {
     return (
         <section className="pt-[10vw]">
-            <h2 className="mb-[4vw]! mx-auto max-w-[90%] ">
-                What <span>We Build</span>
-            </h2>
+            <ScrollRevealText
+                as="h2"
+                text="What We Build"
+                highlightWords={["We", "Build"]}
+                className="mx-auto mb-[4vw]! max-w-[90%]"
+            />
 
             <div className="ps-[5vw]">
                 {BUILD_ITEMS.map((item) => (

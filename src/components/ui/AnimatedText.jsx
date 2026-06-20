@@ -15,20 +15,46 @@ const REVEAL_TO = {
     overwrite: true,
 };
 
-function wrapWords(text) {
+function wrapWords(text, highlightWords = [], highlightClassName = "text-primary") {
     const words = text.split(/\s+/).filter(Boolean);
 
-    return words.map((word, index) => (
-        <Fragment key={index}>
-            <span className="overflow-hidden inline-block align-bottom">
-                <span className="hero-word-inner inline-block">{word}</span>
-            </span>
-            {index < words.length - 1 ? " " : null}
+    return words.map((word, index) => {
+        const content = highlightWords.includes(word) ? (
+            <span className={highlightClassName}>{word}</span>
+        ) : (
+            word
+        );
+
+        return (
+            <Fragment key={index}>
+                <span className="overflow-hidden inline-block align-bottom">
+                    <span className="hero-word-inner inline-block">{content}</span>
+                </span>
+                {index < words.length - 1 ? " " : null}
+            </Fragment>
+        );
+    });
+}
+
+function wrapText(text, highlightWords, highlightClassName) {
+    const lines = text.split("\n");
+
+    return lines.map((line, lineIndex) => (
+        <Fragment key={lineIndex}>
+            {lineIndex > 0 ? <br /> : null}
+            {wrapWords(line, highlightWords, highlightClassName)}
         </Fragment>
     ));
 }
 
-export default function AnimatedText({ text, isActive, className, as: Tag = "div" }) {
+export default function AnimatedText({
+    text,
+    isActive,
+    className,
+    as: Tag = "div",
+    highlightWords = [],
+    highlightClassName = "text-primary",
+}) {
     const containerRef = useRef(null);
 
     useGSAP(
@@ -49,7 +75,7 @@ export default function AnimatedText({ text, isActive, className, as: Tag = "div
 
     return (
         <Tag ref={containerRef} className={className}>
-            {wrapWords(text)}
+            {wrapText(text, highlightWords, highlightClassName)}
         </Tag>
     );
 }

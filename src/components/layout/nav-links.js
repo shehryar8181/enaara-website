@@ -6,8 +6,8 @@ export const leftLinks = [
 
 export const rightLinks = [
     { label: "Career", href: "/career" },
-    { label: "Contact Us", href: "/contact" },
     { label: "News & Events", href: "/news-events" },
+    { label: "Contact Us", href: "/contact" },
 ];
 
 export function isActiveLink(pathname, href) {

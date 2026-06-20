@@ -7,6 +7,7 @@ const quickLinks = [
     { label: "Projects", href: "/projects" },
     { label: "Career", href: "/career" },
     { label: "News & Events", href: "/news-events" },
+    { label: "Contact Us", href: "/contact" },
 ];
 
 const projectLinks = [
@@ -82,13 +83,15 @@ export default function Footer() {
 
             <div className="mx-auto flex max-w-[90%] flex-col gap-10 py-12 lg:flex-row lg:items-start lg:justify-between lg:gap-[2vw] lg:py-[8vw]">
                 <div className="w-full lg:w-auto">
-                    <Image
-                        src="/gold-logo.png"
-                        alt="Enaara"
-                        width={220}
-                        height={80}
-                        className="mb-4 w-32 lg:mb-[1.2vw] lg:w-[11vw] lg:min-w-[120px]"
-                    />
+                    <Link href="/" className="inline-block">
+                        <Image
+                            src="/gold-logo.png"
+                            alt="Enaara"
+                            width={220}
+                            height={80}
+                            className="mb-4 w-32 lg:mb-[1.2vw] lg:w-[11vw] lg:min-w-[120px]"
+                        />
+                    </Link>
                     <p className="max-w-full text-secondary! lg:max-w-[20vw]">
                         We Leverage Market Insight To Secure Prime Real Estate, Ensuring Resilient Growth And Performance For Our Partners.
                     </p>

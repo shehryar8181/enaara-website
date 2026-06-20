@@ -2,11 +2,13 @@ export const PROJECTS = [
     {
         slug: "madison-square-rawalpindi",
         title: ["Madison", "Square Mall Rawalpindi"],
-
+        description:
+            "A fully operational retail destination in the heart of Saddar, Rawalpindi, designed for accessibility, convenience, and high-density commercial activity.",
         heroDescription:
             "A fully operational retail destination in the heart of Saddar, Rawalpindi, designed for accessibility, convenience, and high-density commercial activity.",
         image: "/msr-1.png",
         heroImage: "/msr-1.png",
+        overlayImage: "/msr-2.png",
         overviewImage: "/msr-1.png",
         overview: [
             "A retail destination built for Rawalpindi's most commercially active urban district. Madison Square Mall Rawalpindi is a fully operational retail shopping destination designed to support convenience-driven urban retail in Saddar, one of Rawalpindi's densest and most commercially engaged areas.",
