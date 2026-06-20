@@ -61,6 +61,11 @@ body {
   color: var(--foreground);
 }
 
+::-webkit-scrollbar {
+  display: none;
+}
+
+
 h1 {
   font-size: 3.646vw;
   line-height: 100%;

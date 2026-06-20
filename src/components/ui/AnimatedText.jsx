@@ -6,7 +6,7 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP);
 
-const REVEAL_FROM = { y: "100%" };
+const REVEAL_FROM = { y: "110%" };
 const REVEAL_TO = {
     y: "0%",
     duration: 0.8,

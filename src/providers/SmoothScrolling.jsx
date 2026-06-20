@@ -5,8 +5,28 @@ import { ReactLenis, useLenis } from 'lenis/react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { usePreloader } from '@/providers/PreloaderProvider';
 
 gsap.registerPlugin(ScrollTrigger);
+
+function PreloaderScrollGate() {
+    const { isPreloaderActive } = usePreloader();
+    const lenis = useLenis();
+
+    useEffect(() => {
+        if (isPreloaderActive) {
+            ScrollTrigger.disable();
+            lenis?.stop();
+            return;
+        }
+
+        lenis?.start();
+        ScrollTrigger.enable();
+        ScrollTrigger.refresh();
+    }, [isPreloaderActive, lenis]);
+
+    return null;
+}
 
 function ScrollTriggerSync() {
     useLenis(() => {
@@ -49,6 +69,7 @@ export default function SmoothScroll({ children }) {
             <Suspense fallback={null}>
                 <LenisScrollReset lenisRef={lenisRef} />
                 <ScrollTriggerSync />
+                <PreloaderScrollGate />
             </Suspense>
             {children}
         </ReactLenis>

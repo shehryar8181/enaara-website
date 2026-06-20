@@ -3,6 +3,7 @@
 import { Fragment, useCallback, useRef, useState } from "react";
 import AnimatedText from "@/components/ui/AnimatedText";
 import { HERO_SLIDES } from "@/lib/heroSlides";
+import { usePreloader } from "@/providers/PreloaderProvider";
 
 const FADE = "transition-opacity duration-700 ease-in-out";
 const GRID_STACK = "grid w-full max-w-xl lg:max-w-none lg:shrink-0 *:col-start-1 *:row-start-1";
@@ -18,6 +19,7 @@ const slideFade = (isActive) =>
     `${FADE} ${isActive ? "opacity-100" : "pointer-events-none opacity-0"}`;
 
 export default function HeroSection() {
+    const { isPreloaderComplete } = usePreloader();
     const [activeIndex, setActiveIndex] = useState(0);
     const [progressKey, setProgressKey] = useState(0);
     const activeIndexRef = useRef(0);
@@ -69,7 +71,7 @@ export default function HeroSection() {
                                             as={as}
                                             className={className}
                                             text={slide[key]}
-                                            isActive={isActive}
+                                            isActive={isActive && isPreloaderComplete}
                                         />
                                     </div>
                                 );
@@ -98,11 +100,13 @@ export default function HeroSection() {
 
                                 {index === 0 && (
                                     <div className="h-1 w-45 shrink-0 overflow-hidden rounded-full bg-white/30 lg:h-[0.3vw] lg:w-[20vw]">
-                                        <div
-                                            key={progressKey}
-                                            className="hero-progress-fill h-full w-full rounded-full bg-white"
-                                            onAnimationEnd={handleProgressComplete}
-                                        />
+                                        {isPreloaderComplete && (
+                                            <div
+                                                key={progressKey}
+                                                className="hero-progress-fill h-full w-full rounded-full bg-white"
+                                                onAnimationEnd={handleProgressComplete}
+                                            />
+                                        )}
                                     </div>
                                 )}
                             </Fragment>

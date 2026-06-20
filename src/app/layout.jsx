@@ -1,7 +1,9 @@
 import "./globals.css";
 import SmoothScroll from "@/providers/SmoothScrolling";
+import PreloaderProvider from "@/providers/PreloaderProvider";
 import NavBar from "@/components/layout/NavBar";
 import Footer from "@/components/layout/Footer";
+import Preloader from "@/components/layout/Preloader";
 import { cabinetGrotesk } from "@/lib/fonts";
 
 export const metadata = {
@@ -15,15 +17,15 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${cabinetGrotesk.variable} h-full antialiased`}
     >
-      <body
-        className="min-h-full flex flex-col font-sans"
-        
-      >
-        <SmoothScroll>
-          <NavBar />
-          {children}
-          <Footer />
-        </SmoothScroll>
+      <body className="min-h-full flex flex-col font-sans">
+        <PreloaderProvider>
+          <Preloader />
+          <SmoothScroll>
+            <NavBar />
+            {children}
+            <Footer />
+          </SmoothScroll>
+        </PreloaderProvider>
       </body>
     </html>
   );
