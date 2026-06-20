@@ -1,5 +1,6 @@
-import Image from "next/image";
 import Button from "../ui/Button";
+import ParallaxImage from "../ui/ParallaxImage";
+import ScrollRevealText from "../ui/ScrollRevealText";
 
 const PROJECTS = [
     {
@@ -29,9 +30,14 @@ function ProjectContent({ title, description, className = "" }) {
     return (
         <div className={className}>
             <h3 className="font-bold mb-0">
-                {title[0]} <br /> {title[1]}
+                <ScrollRevealText text={title[0]} as="span" className="block" />
+                <ScrollRevealText text={title[1]} as="span" className="block" />
             </h3>
-            <p className="mb-4! mt-2! lg:mb-[1vw]! lg:mt-[0.5vw]!">{description}</p>
+            <ScrollRevealText
+                as="p"
+                text={description}
+                className="mb-4! mt-2! lg:mb-[1vw]! lg:mt-[0.5vw]!"
+            />
             <Button variant="primary">Read More</Button>
         </div>
     );
@@ -42,23 +48,24 @@ function ProjectImages({ image, overlayImage, title, reversed = false, className
 
     return (
         <div className={`relative w-full pb-16 lg:w-auto lg:pb-0 ${className}`}>
-            <Image
+            <ParallaxImage
                 src={image}
                 alt={alt}
-                width={500}
-                height={500}
-                className="w-[80%] h-56 object-cover sm:h-72 lg:w-[55vw] lg:h-[40vw]"
+                className="h-56 w-[80%] sm:h-72 lg:h-[40vw] lg:w-[53.3vw]"
+                sizes="(max-width: 1024px) 80vw, 55vw"
             />
-            <Image
-                src={overlayImage}
-                alt={alt}
-                width={500}
-                height={500}
-                aria-hidden="true"
-                className={`w-[65%] h-36 absolute top-[50%] right-0 object-cover sm:h-44 lg:w-[45vw] lg:h-[25vw] ${
-                    reversed ? "lg:right-[-69%] lg:left-auto" : "lg:left-[-67%]"
-                }`}
-            />
+            <div
+                className={`absolute top-[50%] right-0 h-36 w-[65%] sm:h-44 lg:h-[25vw] lg:w-[45vw] ${reversed ? "lg:right-[-69%] lg:left-auto" : "lg:left-[-67%]"
+                    }`}
+            >
+                <ParallaxImage
+                    src={overlayImage}
+                    alt=""
+                    speed={20}
+                    className="h-full w-full"
+                    sizes="(max-width: 1024px) 65vw, 45vw"
+                />
+            </div>
         </div>
     );
 }
@@ -68,11 +75,17 @@ export default function ProjectSection() {
         <section className="mx-auto overflow-hidden">
             <div className="max-w-[95%] lg:max-w-[90%] mx-auto">
                 <h2 className="font-bold mb-0">
-                    <span>Enaara’s</span> developments
+                    <ScrollRevealText
+                        text="Enaara’s developments"
+                        as="span"
+                        highlightWords={["Enaara’s"]}
+                    />
                 </h2>
-                <p className="mb-[1vw]! mt-[0.5vw]!">
-                    Enaara Developers’ portfolio includes thoughtfully planned developments across key sectors of real estate.
-                </p>
+                <ScrollRevealText
+                    as="p"
+                    text="Enaara Developers’ portfolio includes thoughtfully planned developments across key sectors of real estate."
+                    className="mb-[1vw]! mt-[0.5vw]!"
+                />
             </div>
 
             <article className="flex flex-col gap-6 max-w-[95%] lg:max-w-[95%] mx-auto mt-18 lg:mx-0 lg:flex-row lg:gap-[3vw] lg:ml-[7vw] lg:mt-[5vw]">

@@ -79,6 +79,12 @@ h1 {
     color: inherit;
   }
 
+  &.brand-line-title span {
+    font-size: inherit;
+    font-weight: inherit;
+    color: rgba(255, 255, 255, 0.12);
+  }
+
   &.hero-title > span:first-child > span {
     font-size: 3.646vw;
     font-weight: 500 !important;
@@ -97,20 +103,11 @@ h2 {
 
   span {
     font-size: 3.646vw;
-    /* color: var(--primary); */
   }
 
-  /* & span {
-    font-size: inherit;
-    font-weight: inherit;
-    color: inherit;
-  }
-
-  & > span:first-child > span {
+  small {
     font-size: 3.646vw;
-    font-weight: 500 !important;
-    color: var(--primary);
-  } */
+  }
 }
 
 h3 {
@@ -233,6 +230,10 @@ p {
       color: var(--primary);
     }
 
+    small {
+      font-size: 34px;
+    }
+
     &.hero-title span {
       font-size: inherit;
       color: inherit;
@@ -251,7 +252,6 @@ p {
 
     span {
       font-size: 30px;
-      /* color: var(--primary); */
     }
   }
 

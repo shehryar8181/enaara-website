@@ -7,14 +7,14 @@ import MobileNav from "./MobileNav";
 
 function getHeaderSurface(isScrolled, isMenuOpen) {
     if (!isScrolled && !isMenuOpen) {
-        return "border-b border-transparent bg-transparent";
+        return "bg-transparent";
     }
 
     if (isMenuOpen) {
-        return "border-b border-white/10 bg-black";
+        return "bg-black";
     }
 
-    return "border-b border-primary/30 bg-black/90 backdrop-blur-md";
+    return "bg-black/90 backdrop-blur-md";
 }
 
 export default function NavBar() {

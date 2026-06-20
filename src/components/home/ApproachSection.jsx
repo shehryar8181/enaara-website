@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import ParallaxImage from "../ui/ParallaxImage";
+import ScrollRevealText from "../ui/ScrollRevealText";
 
 const APPROACH_ITEMS = [
     {
@@ -43,9 +44,8 @@ function ArrowIcon({ active }) {
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
-            className={`h-[1.1vw] w-[1.1vw] min-h-[14px] min-w-[14px] shrink-0 transition-all duration-300 ease-in-out ${
-                active ? "rotate-180 fill-primary" : "fill-white"
-            }`}
+            className={`h-[1.1vw] w-[1.1vw] min-h-[14px] min-w-[14px] shrink-0 transition-all duration-300 ease-in-out ${active ? "rotate-180 fill-primary" : "fill-white"
+                }`}
         >
             <path d="M20 7.74719V0.0444235L0 0V7.72565L9.99122 20L20 7.74719Z" />
         </svg>
@@ -65,35 +65,40 @@ function ApproachItem({ item, index, isActive, onToggle }) {
             >
                 <h4 className="shrink-0">{number}.</h4>
                 <div className="flex min-w-0 flex-1 items-center justify-between gap-4 lg:w-[45%] lg:flex-none">
-                    <h4 className="flex-1 font-normal! lg:font-bold text-white">{item.title}</h4>
+                    <h4 className="flex-1 font-normal! lg:font-bold text-white">
+                        <ScrollRevealText text={item.title} as="span" />
+                    </h4>
                     <ArrowIcon active={isActive} />
                 </div>
             </button>
 
             <div
-                className={`grid transition-[grid-template-rows] duration-500 ease-in-out ${
-                    isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                }`}
+                className={`grid transition-[grid-template-rows] duration-500 ease-in-out ${isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    }`}
             >
                 <div className="overflow-hidden">
                     <div
-                        className={`grid grid-cols-1 gap-6 pb-6 transition-all duration-500 ease-in-out lg:grid-cols-[1fr_1.1fr] lg:gap-[7.5vw] lg:pb-[3vw] lg:pl-[5.2vw] ${
-                            isActive ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0 lg:translate-y-[-1vw]"
-                        }`}
+                        className={`grid grid-cols-1 gap-6 pb-6 transition-all duration-500 ease-in-out lg:grid-cols-[1fr_1.1fr] lg:gap-[6.5vw] pt-4 lg:pt-[1vw] lg:pb-[3vw] lg:pl-[6.4vw] ${isActive ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0 lg:translate-y-[-1vw]"
+                            }`}
                     >
-                        <div className="border border-primary">
-                            <Image
-                                src={item.image}
-                                alt={item.title}
-                                width={600}
-                                height={400}
-                                className="h-48 w-full object-cover sm:h-56 lg:h-[22vw]"
-                            />
-                        </div>
+                        <ParallaxImage
+                            src={item.image}
+                            alt={item.title}
+                            className="h-48 w-full sm:h-56 lg:h-[22vw]"
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                        />
 
-                        <div className="flex flex-col justify-center gap-4 lg:gap-[1.5vw]">
-                            <p>{item.description}</p>
-                            <p>{item.detail}</p>
+                        <div className="flex flex-col justify-start gap-4 lg:gap-[1.5vw] lg:max-w-[70%]">
+                            <ScrollRevealText
+                                as="p"
+                                text={item.description}
+                                className="leading-[145%]!"
+                            />
+                            <ScrollRevealText
+                                as="p"
+                                text={item.detail}
+                                className="leading-[145%]!"
+                            />
                         </div>
                     </div>
                 </div>
@@ -109,7 +114,13 @@ export default function ApproachSection() {
         <section className="bg-black pt-30 lg:pt-[10vw]">
             <div className="container mx-auto max-w-[95%] lg:max-w-[90%]">
                 <h2 className="font-bold mb-0">
-                    <span>Enaara’s</span> Approach <br /> & Philosophy
+                    <ScrollRevealText
+                        text="Enaara’s Approach"
+                        as="span"
+                        className="block"
+                        highlightWords={["Enaara’s"]}
+                    />
+                    <ScrollRevealText text="& Philosophy" as="span" className="block" />
                 </h2>
 
                 <div className="mt-10 border-t border-white/20 lg:mt-[5vw]">
