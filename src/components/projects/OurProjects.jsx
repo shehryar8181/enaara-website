@@ -53,18 +53,18 @@ function ProjectImages({ image, overlayImage, title, reversed = false, className
 
 export default function OurProjects() {
     return (
-        <section className="mx-auto overflow-hidden">
-            <div className="mx-auto flex max-w-[90%] items-center justify-between gap-[5vw]">
-                <div className="max-w-1/3">
+        <section className="mx-auto overflow-hidden py-10 lg:py-0">
+            <div className="mx-auto flex max-w-[95%] flex-col gap-6 lg:max-w-[90%] lg:flex-row lg:items-center lg:justify-between lg:gap-[5vw]">
+                <div className="w-full lg:max-w-[33%]">
                     <h2 className="mb-0 font-bold">
                         <span>Our</span> Projects
                     </h2>
-                    <p className="mb-[1vw]! mt-[0.5vw]! opacity-60">
+                    <p className="mb-0! mt-2! opacity-60 lg:mb-[1vw]! lg:mt-[0.5vw]!">
                         Each project is developed as a dedicated destination — combining functional planning with architectural clarity and long-term commercial value.
                     </p>
                 </div>
 
-                <p className="max-w-[45%] text-[1.4vw]!">
+                <p className="w-full lg:max-w-[45%] hidden lg:block lg:text-[1.4vw]!">
                     Enaara Developers&apos; portfolio reflects a commitment to quality execution, strategic planning, and long-term urban relevance across multiple real estate sectors.
                 </p>
             </div>
@@ -95,12 +95,6 @@ export default function OurProjects() {
                             </div>
                         );
                     })}
-
-                    <div className="flex items-center justify-center">
-                        <Button variant="primary" href="/projects">
-                            View all Projects
-                        </Button>
-                    </div>
                 </div>
             </article>
         </section>

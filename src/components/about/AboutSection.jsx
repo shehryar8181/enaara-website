@@ -15,14 +15,14 @@ const CONTENT = {
 
 export default function AboutSection() {
     return (
-        <section className="py-[8vw]">
-            <div className="flex items-center gap-[5vw]">
-                <div className="relative w-1/2 shrink-0">
+        <section className="mx-auto max-w-[95%] py-10 lg:max-w-[90%] lg:py-[8vw]">
+            <div className="flex flex-col items-center gap-8 lg:flex-row lg:gap-[5vw]">
+                <div className="relative w-full shrink-0 lg:w-1/2">
                     <ParallaxImage
                         src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&auto=format&fit=crop&q=80"
                         alt="Enaara team in a meeting"
-                        className="aspect-4/3 w-full border border-primary -ml-1"
-                        sizes="(max-width: 768px) 100vw, 45vw"
+                        className="aspect-4/3 w-full border border-primary lg:-ml-1"
+                        sizes="(max-width: 1024px) 100vw, 45vw"
                     />
                     <div
                         className="pointer-events-none absolute inset-0"
@@ -31,12 +31,12 @@ export default function AboutSection() {
                     />
                 </div>
 
-                <div className="w-1/2 pt-[1vw] pr-[5vw]">
+                <div className="w-full lg:w-1/2 lg:pt-[1vw] lg:pr-[5vw]">
                     <ScrollRevealText
                         as="h2"
                         text={CONTENT.title}
                         highlightWords={CONTENT.titleHighlights}
-                        className="mb-[2vw]!"
+                        className="mb-4! lg:mb-[2vw]!"
                     />
 
                     {CONTENT.paragraphs.map((paragraph, index) => (
@@ -44,7 +44,7 @@ export default function AboutSection() {
                             key={paragraph}
                             as="p"
                             text={paragraph}
-                            className={index > 0 ? "mt-[1.5vw]!" : undefined}
+                            className={index > 0 ? "mt-4! lg:mt-[1.5vw]!" : undefined}
                         />
                     ))}
                 </div>

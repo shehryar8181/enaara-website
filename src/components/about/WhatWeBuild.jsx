@@ -34,18 +34,18 @@ const BUILD_ITEMS = [
 
 function BuildRow({ item }) {
     return (
-        <div className="grid grid-cols-3 items-start gap-[9vw] border-b border-white/20 py-[3vw] last:border-b-0">
+        <div className="grid grid-cols-1 items-start gap-6 border-b border-white/20 py-8 last:border-b-0 lg:grid-cols-3 lg:gap-[9vw] lg:py-[3vw]">
             <h4 className="text-white!">
                 <ScrollRevealText text={item.title} as="span" />
             </h4>
 
-            <ScrollRevealText as="p" text={item.description} className="text-[1.2vw]!" />
+            <ScrollRevealText as="p" text={item.description} className="lg:text-[1.2vw]!" />
 
             <ParallaxImage
                 src={item.image}
                 alt={item.alt}
-                className="h-[14vw] w-full"
-                sizes="(max-width: 768px) 100vw, 25vw"
+                className="h-48 w-full sm:h-56 lg:h-[14vw]"
+                sizes="(max-width: 1024px) 100vw, 25vw"
             />
         </div>
     );
@@ -53,15 +53,15 @@ function BuildRow({ item }) {
 
 export default function WhatWeBuild() {
     return (
-        <section className="pt-[10vw]">
+        <section className="mx-auto max-w-[95%] pt-10 lg:max-w-none lg:pt-[10vw]">
             <ScrollRevealText
                 as="h2"
                 text="What We Build"
                 highlightWords={["We", "Build"]}
-                className="mx-auto mb-[4vw]! max-w-[90%]"
+                className="mb-8! lg:mx-auto lg:mb-[4vw]! lg:max-w-[90%]"
             />
 
-            <div className="ps-[5vw]">
+            <div className="lg:ps-[5vw]">
                 {BUILD_ITEMS.map((item) => (
                     <BuildRow key={item.title} item={item} />
                 ))}

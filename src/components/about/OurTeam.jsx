@@ -11,18 +11,20 @@ const TEAM_MEMBERS = [
 
 function TeamCard({ member }) {
     return (
-        <article className="w-[19vw] shrink-0">
-            <div className="relative h-[20vw] min-h-[240px] w-full overflow-hidden">
+        <article className="w-56 shrink-0 sm:w-64 lg:w-[19vw]">
+            <div className="relative h-64 w-full overflow-hidden sm:h-72 lg:h-[20vw] lg:min-h-[240px]">
                 <Image
                     src={member.image}
                     alt={member.name}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 768px) 60vw, 17vw"
+                    sizes="(max-width: 640px) 224px, (max-width: 1024px) 256px, 17vw"
                 />
             </div>
-            <h5 className="mt-[0.7vw]! text-white! text-[1.2vw]! font-semibold">{member.name}</h5>
-            <p className="mt-[0.3vw]! text-[0.95vw]!">{member.role}</p>
+            <h5 className="mt-3! text-base! font-semibold text-white! lg:mt-[0.7vw]! lg:text-[1.2vw]!">
+                {member.name}
+            </h5>
+            <p className="mt-1! text-sm! lg:mt-[0.3vw]! lg:text-[0.95vw]!">{member.role}</p>
         </article>
     );
 }
@@ -31,9 +33,9 @@ const MARQUEE_MEMBERS = [...TEAM_MEMBERS, ...TEAM_MEMBERS];
 
 export default function OurTeam() {
     return (
-        <section className="pt-[10vw] pb-[5vw] overflow-hidden">
-            <div className="mx-auto max-w-[90%]">
-                <h2 className="mb-[1.5vw]! leading-[95%]!">
+        <section className="overflow-hidden pt-10 pb-10 lg:pt-[10vw] lg:pb-[5vw]">
+            <div className="mx-auto max-w-[95%] lg:max-w-[90%]">
+                <h2 className="mb-4! leading-[95%]! lg:mb-[1.5vw]!">
                     <ScrollRevealText text="People Behind the" as="span" className="block" />
                     <ScrollRevealText
                         text="Developments"
@@ -46,17 +48,17 @@ export default function OurTeam() {
                 <ScrollRevealText
                     as="p"
                     text="At Enaara Developers, people remain central to the company's long-term vision and development philosophy."
-                    className="max-w-[62vw] text-[1vw]!"
+                    className="lg:max-w-[62vw] lg:text-[1vw]!"
                 />
                 <ScrollRevealText
                     as="p"
                     text="As the company expands its portfolio, it remains committed to creating opportunities for individuals seeking to contribute to purposeful and impactful development projects."
-                    className="mt-[1.2vw]! max-w-[62vw] text-[1vw]!"
+                    className="mt-4! lg:mt-[1.2vw]! lg:max-w-[62vw] lg:text-[1vw]!"
                 />
             </div>
 
-            <div className="mt-[3.5vw] overflow-hidden pb-[0.5vw]">
-                <div className="team-marquee-track flex w-max gap-[2vw] ms-[5%]">
+            <div className="mt-8 overflow-hidden pb-2 lg:mt-[3.5vw] lg:pb-[0.5vw]">
+                <div className="team-marquee-track ms-[5%] flex w-max gap-4 lg:gap-[2vw]">
                     {MARQUEE_MEMBERS.map((member, index) => (
                         <TeamCard key={`${member.name}-${index}`} member={member} />
                     ))}
