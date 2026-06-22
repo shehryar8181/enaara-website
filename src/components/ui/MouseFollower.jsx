@@ -6,10 +6,11 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP);
 
-const INTERACTIVE_SELECTOR = "a, button";
+const INTERACTIVE_SELECTOR = "[data-mouse-follower]";
 const NATIVE_CURSOR_SELECTOR =
     "input, textarea, select, [contenteditable='true']";
 const DEFAULT_SIZE = 12;
+const DEFAULT_ROTATE = 45;
 const MORPH_DURATION = 0.35;
 const FOLLOW_DURATION = 0.55;
 
@@ -43,14 +44,13 @@ export default function MouseFollower() {
                 y: 0,
                 width: DEFAULT_SIZE,
                 height: DEFAULT_SIZE,
-                borderRadius: "50%",
+                rotate: DEFAULT_ROTATE,
+                transformOrigin: "50% 50%",
             });
 
             const morphToElement = (element) => {
                 const rect = element.getBoundingClientRect();
                 const rectKey = getRectKey(rect);
-                const borderRadius =
-                    getComputedStyle(element).borderRadius || "0px";
 
                 if (
                     activeInteractiveRef.current === element &&
@@ -67,7 +67,7 @@ export default function MouseFollower() {
                     y: rect.top,
                     width: rect.width,
                     height: rect.height,
-                    borderRadius,
+                    rotate: 0,
                     duration: MORPH_DURATION,
                     ease: "power3.out",
                     overwrite: true,
@@ -83,7 +83,7 @@ export default function MouseFollower() {
                     y: clientY - DEFAULT_SIZE / 2,
                     width: DEFAULT_SIZE,
                     height: DEFAULT_SIZE,
-                    borderRadius: "50%",
+                    rotate: DEFAULT_ROTATE,
                     duration: FOLLOW_DURATION,
                     ease: "power3.out",
                     overwrite: "auto",

@@ -1,8 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ParallaxImage from "../ui/ParallaxImage";
 import ScrollRevealText from "../ui/ScrollRevealText";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const APPROACH_ITEMS = [
     {
@@ -52,7 +56,7 @@ function ArrowIcon({ active }) {
     );
 }
 
-function ApproachItem({ item, index, isActive, onToggle }) {
+function ApproachItem({ item, index, isActive, onToggle, activeIndex }) {
     const number = String(index + 1).padStart(2, "0");
 
     return (
@@ -66,7 +70,7 @@ function ApproachItem({ item, index, isActive, onToggle }) {
                 <h4 className="shrink-0">{number}.</h4>
                 <div className="flex min-w-0 flex-1 items-center justify-between gap-4 lg:w-[45%] lg:flex-none">
                     <h4 className="flex-1 font-normal! lg:font-bold text-white">
-                        <ScrollRevealText text={item.title} as="span" />
+                        <ScrollRevealText text={item.title} as="span" refreshKey={activeIndex} />
                     </h4>
                     <ArrowIcon active={isActive} />
                 </div>
@@ -89,16 +93,20 @@ function ApproachItem({ item, index, isActive, onToggle }) {
                         />
 
                         <div className="flex flex-col justify-start gap-4 lg:gap-[1.5vw] lg:max-w-[70%]">
-                            <ScrollRevealText
-                                as="p"
-                                text={item.description}
-                                className="leading-[145%]!"
-                            />
-                            <ScrollRevealText
-                                as="p"
-                                text={item.detail}
-                                className="leading-[145%]!"
-                            />
+                            {isActive ? (
+                                <>
+                                    <ScrollRevealText
+                                        as="p"
+                                        text={item.description}
+                                        className="leading-[145%]!"
+                                    />
+                                    <ScrollRevealText
+                                        as="p"
+                                        text={item.detail}
+                                        className="leading-[145%]!"
+                                    />
+                                </>
+                            ) : null}
                         </div>
                     </div>
                 </div>
@@ -110,6 +118,11 @@ function ApproachItem({ item, index, isActive, onToggle }) {
 export default function ApproachSection() {
     const [activeIndex, setActiveIndex] = useState(0);
 
+    useEffect(() => {
+        const id = setTimeout(() => ScrollTrigger.refresh(), 520);
+        return () => clearTimeout(id);
+    }, [activeIndex]);
+
     return (
         <section className="bg-black pt-30 lg:pt-[10vw]">
             <div className="container mx-auto max-w-[95%] lg:max-w-[90%]">
@@ -119,8 +132,14 @@ export default function ApproachSection() {
                         as="span"
                         className="block"
                         highlightWords={["Enaara’s"]}
+                        refreshKey={activeIndex}
                     />
-                    <ScrollRevealText text="& Philosophy" as="span" className="block" />
+                    <ScrollRevealText
+                        text="& Philosophy"
+                        as="span"
+                        className="block"
+                        refreshKey={activeIndex}
+                    />
                 </h2>
 
                 <div className="mt-10 border-t border-white/20 lg:mt-[5vw]">
@@ -131,6 +150,7 @@ export default function ApproachSection() {
                             index={index}
                             isActive={activeIndex === index}
                             onToggle={() => setActiveIndex(index)}
+                            activeIndex={activeIndex}
                         />
                     ))}
                 </div>

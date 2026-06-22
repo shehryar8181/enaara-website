@@ -46,6 +46,7 @@ export default function ScrollRevealText({
     highlightWords = [],
     start = "top 90%",
     end = "+=1",
+    refreshKey,
 }) {
     const containerRef = useRef(null);
 
@@ -56,18 +57,24 @@ export default function ScrollRevealText({
 
             gsap.set(words, REVEAL_FROM);
 
-            gsap
+            const timeline = gsap
                 .timeline({
                     scrollTrigger: {
                         trigger: containerRef.current,
                         start,
                         end,
                         scrub: 1.5,
+                        invalidateOnRefresh: true,
                     },
                 })
                 .fromTo(words, REVEAL_FROM, REVEAL_TO);
+
+            return () => {
+                timeline.scrollTrigger?.kill();
+                timeline.kill();
+            };
         },
-        { scope: containerRef, dependencies: [text, start, end] },
+        { scope: containerRef, dependencies: [text, start, end, refreshKey] },
     );
 
     return (

@@ -45,7 +45,7 @@ export default function HeroBanner({
                 aria-hidden="true"
             />
 
-            <div className="relative z-10 mx-auto flex h-full max-w-[95%] flex-col justify-center pb-6 lg:max-w-[90%] lg:justify-end lg:pb-[3vw]">
+            <div className="relative z-10 mx-auto flex h-full max-w-[95%] flex-col justify-end pb-10 lg:max-w-[90%] lg:justify-end lg:pb-[3vw]">
                 {TEXT_COLUMNS.map(({ key, as, className, width }) => {
                     const text = content[key];
                     if (!text) return null;

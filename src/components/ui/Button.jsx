@@ -47,7 +47,12 @@ export default function Button({
 
     if (href) {
         return (
-            <Link href={href} className={styles} {...props}>
+            <Link
+                href={href}
+                className={styles}
+                {...props}
+                data-mouse-follower=""
+            >
                 {content}
             </Link>
         );
@@ -59,6 +64,7 @@ export default function Button({
             disabled={disabled}
             className={styles}
             {...props}
+            data-mouse-follower=""
         >
             {content}
         </button>

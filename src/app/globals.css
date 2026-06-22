@@ -216,6 +216,30 @@ p {
   }
 }
 
+.hero-progress-shape {
+  clip-path: polygon(
+    5px 0,
+    calc(100% - 5px) 0,
+    100% 50%,
+    calc(100% - 5px) 100%,
+    5px 100%,
+    0 50%
+  );
+}
+
+@media (min-width: 1024px) {
+  .hero-progress-shape {
+    clip-path: polygon(
+      0.35vw 0,
+      calc(100% - 0.35vw) 0,
+      100% 50%,
+      calc(100% - 0.35vw) 100%,
+      0.35vw 100%,
+      0 50%
+    );
+  }
+}
+
 .hero-progress-fill {
   transform: scaleX(0);
   transform-origin: left center;

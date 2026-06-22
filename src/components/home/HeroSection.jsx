@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import AnimatedText from "@/components/ui/AnimatedText";
 import { HERO_SLIDES } from "@/lib/heroSlides";
 import { usePreloader } from "@/providers/PreloaderProvider";
@@ -43,9 +43,8 @@ export default function HeroSection() {
                 return (
                     <div
                         key={slide.image}
-                        className={`absolute inset-0 bg-cover bg-center bg-no-repeat ${FADE} ${
-                            isActive ? "z-2 opacity-100" : "z-1 opacity-0"
-                        }`}
+                        className={`absolute inset-0 bg-cover bg-center bg-no-repeat ${FADE} ${isActive ? "z-2 opacity-100" : "z-1 opacity-0"
+                            }`}
                         style={{ backgroundImage: `url('${slide.image}')` }}
                         aria-hidden={!isActive}
                     />
@@ -59,7 +58,7 @@ export default function HeroSection() {
             />
 
             <div className="relative z-10 container mx-auto flex h-full max-w-[95%] lg:max-w-[90%] flex-col items-center pb-[3vw] lg:justify-end">
-                <div className="flex w-full flex-1 flex-col items-center justify-center gap-6 lg:flex-none lg:flex-row lg:items-end lg:justify-between lg:gap-0 lg:text-left">
+                <div className="flex w-full flex-1 flex-col items-center justify-end gap-6 lg:flex-none lg:flex-row lg:items-end lg:justify-between lg:gap-0 lg:text-left">
                     {TEXT_COLUMNS.map(({ key, as, className, width }) => (
                         <div key={key} className={`${GRID_STACK} ${width}`}>
                             {HERO_SLIDES.map((slide, index) => {
@@ -80,38 +79,49 @@ export default function HeroSection() {
                     ))}
                 </div>
 
-                <div className="relative z-20 mt-0 flex items-center gap-2 pb-4 lg:mt-[5vw] lg:gap-[1vw] lg:pb-0">
+                <div
+                    className={`relative z-20 mt-10 flex items-center gap-1.5 pb-4 transition-opacity duration-500 lg:mt-[5vw] lg:gap-[0.35vw] lg:pb-0 ${
+                        isPreloaderComplete ? "opacity-100" : "pointer-events-none opacity-0"
+                    }`}
+                    aria-hidden={!isPreloaderComplete}
+                >
                     {HERO_SLIDES.map((_, index) => {
                         const isActive = index === activeIndex;
 
                         return (
-                            <Fragment key={index}>
-                                <button
-                                    type="button"
-                                    onClick={() => goToSlide(index)}
-                                    className={`cursor-pointer text-sm transition-opacity duration-300 lg:text-[1vw] ${
-                                        isActive ? "opacity-100" : "opacity-50"
-                                    }`}
-                                    aria-label={`Go to slide ${index + 1}`}
-                                    aria-current={isActive ? "true" : undefined}
-                                >
-                                    {String(index + 1).padStart(2, "0")}
-                                </button>
-
-                                {index === 0 && (
-                                    <div className="h-1 w-45 shrink-0 overflow-hidden rounded-full bg-white/30 lg:h-[0.3vw] lg:w-[20vw]">
-                                        {isPreloaderComplete && (
-                                            <div
-                                                key={progressKey}
-                                                className="hero-progress-fill h-full w-full rounded-full bg-white"
-                                                onAnimationEnd={handleProgressComplete}
-                                            />
-                                        )}
-                                    </div>
-                                )}
-                            </Fragment>
+                            <button
+                                key={index}
+                                type="button"
+                                onClick={() => goToSlide(index)}
+                                className="cursor-pointer p-0.5 transition-opacity duration-300"
+                                aria-label={`Go to slide ${index + 1}`}
+                                aria-current={isActive ? "true" : undefined}
+                            >
+                                <span
+                                    className={`block size-1.5 shrink-0 rotate-45 bg-primary transition-opacity duration-300 lg:size-[0.45vw] lg:min-h-[4px] lg:min-w-[4px] ${isActive ? "opacity-100" : "opacity-40"
+                                        }`}
+                                />
+                            </button>
                         );
                     })}
+
+                    <div
+                        className="relative h-2 w-36 shrink-0 lg:h-[0.45vw] lg:min-h-[4px] lg:w-[20vw]"
+                        role="progressbar"
+                        aria-label="Slide progress"
+                    >
+                        <div
+                            className="hero-progress-shape absolute inset-0 bg-white/25"
+                            aria-hidden="true"
+                        />
+                        {isPreloaderComplete && (
+                            <div
+                                key={progressKey}
+                                className="hero-progress-fill hero-progress-shape absolute inset-0 bg-primary"
+                                onAnimationEnd={handleProgressComplete}
+                            />
+                        )}
+                    </div>
                 </div>
             </div>
         </section>
