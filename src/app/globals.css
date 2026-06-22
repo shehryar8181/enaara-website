@@ -245,6 +245,9 @@ p {
   border-radius: 999px;
 }
 
+.mouse-follower {
+  mix-blend-mode: difference;
+}
 
 @media (max-width: 1024px) {
   h1 {

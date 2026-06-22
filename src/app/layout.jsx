@@ -4,6 +4,7 @@ import PreloaderProvider from "@/providers/PreloaderProvider";
 import NavBar from "@/components/layout/NavBar";
 import Footer from "@/components/layout/Footer";
 import Preloader from "@/components/layout/Preloader";
+import MouseFollower from "@/components/ui/MouseFollower";
 import { cabinetGrotesk } from "@/lib/fonts";
 
 export const metadata = {
@@ -20,6 +21,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col font-sans">
         <PreloaderProvider>
           <Preloader />
+          <MouseFollower />
           <SmoothScroll>
             <NavBar />
             {children}
