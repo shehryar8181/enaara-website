@@ -13,7 +13,8 @@ const quickLinks = [
 const projectLinks = [
     { label: "Madison Square Rawalpindi", href: "/projects/madison-square-rawalpindi" },
     { label: "Madison Square Lahore", href: "/projects/madison-square-lahore" },
-    { label: "Madison Square Offices", href: "/projects/madison-square-offices" },
+    { label: "Madison Square Central", href: "/projects/madison-square-central" },
+    { label: "The Enaara Hotels", href: "/projects/enaara-hotel" },
 ];
 
 const contactDetails = [

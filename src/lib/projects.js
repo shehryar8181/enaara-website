@@ -29,7 +29,7 @@ export const PROJECTS = [
                 },
                 {
                     label: "Status",
-                    value: "Fully Operational",
+                    value: "Launched",
                 },
                 {
                     label: "Sectors",
@@ -40,12 +40,12 @@ export const PROJECTS = [
         gallery: [
             "/msr-1.png",
             "/msr-2.png",
+            "/msr-3.png",
+            "/msr-4.png",
             "/msr-1.png",
             "/msr-2.png",
-            "/about-section.png",
-            "/msr-1.png",
-            "/msr-2.png",
-            "/msr-1.png",
+            "/msr-3.png",
+            "/msr-4.png",
         ],
     },
     {
@@ -55,13 +55,13 @@ export const PROJECTS = [
             "A landmark retail development positioned within one of Lahore's most active commercial corridors.",
         heroDescription:
             "A thoughtfully planned retail environment delivering long-term commercial value in one of Lahore's prime urban markets.",
-        image: "/msl-1.png",
-        heroImage: "/msl-1.png",
+        image: "/msl-3.png",
+        heroImage: "/msl-3.png",
         overlayImage: "/msl-2.png",
-        overviewImage: "/msl-1.png",
+        overviewImage: "/msl-4.png",
         overview: [
-            "A retail destination built for Lahore's most commercially active urban corridors. Madison Square Mall Lahore is designed to support convenience-driven urban retail within one of the city's densest and most commercially engaged districts.",
-            "The development brings together fashion, lifestyle, food, and everyday shopping within an organized, accessible, and purpose-designed retail environment. With a focus on structured tenant mix and consistent footfall management, Madison Square Mall Lahore delivers a reliable and high-activity retail experience.",
+            "Madison Square Lahore is a delivered hospitality and commercial development designed to offer a refined urban experience through hospitality, designer commercial spaces, and modern architectural planning.",
+            "The project reflects Enaara Developers’ commitment to thoughtful execution, elevated aesthetics, and long-term development usability within a growing metropolitan environment.",
         ],
         highlights: {
             address: "Main Boulevard, Gulberg III, Lahore, Pakistan",
@@ -77,7 +77,7 @@ export const PROJECTS = [
                 },
                 {
                     label: "Status",
-                    value: "In Development",
+                    value: "Launched - In Development",
                 },
                 {
                     label: "Sectors",
@@ -88,25 +88,25 @@ export const PROJECTS = [
         gallery: [
             "/msl-1.png",
             "/msl-2.png",
+            "/msl-3.png",
+            "/msl-4.png",
             "/msl-1.png",
             "/msl-2.png",
-            "/about-section.png",
-            "/msl-1.png",
-            "/msl-2.png",
-            "/msl-1.png",
+            "/msl-3.png",
+            "/msl-4.png",
         ],
     },
     {
-        slug: "madison-square-offices",
-        title: ["Madison", "Square Offices"],
+        slug: "madison-square-central",
+        title: ["Madison", "Square Central"],
         description:
             "A modern office development built to support professional environments and elevated commercial use.",
         heroDescription:
             "Experience-driven office environments designed to support modern urban lifestyles and purposeful commercial growth.",
-        image: "/hotel-1.png",
-        heroImage: "/hotel-1.png",
-        overlayImage: "/hotel-2.png",
-        overviewImage: "/hotel-1.png",
+        image: "/offices-1.png",
+        heroImage: "/offices-6.png",
+        overlayImage: "/offices-6.png",
+        overviewImage: "/offices-6.png",
         overview: [
             "A professional destination built for modern urban commercial districts. Madison Square Offices is designed to support elevated workplace environments with functional planning, accessibility, and long-term operational value.",
             "The development brings together flexible office spaces, structured circulation, and purpose-designed commercial environments. With a focus on quality execution and tenant-ready delivery, Madison Square Offices supports reliable and high-performance professional use.",
@@ -126,7 +126,57 @@ export const PROJECTS = [
                 },
                 {
                     label: "Status",
-                    value: "Fully Operational",
+                    value: "Launched",
+                },
+                {
+                    label: "Sectors",
+                    value: "Corporate, Professional Services, Commercial",
+                },
+            ],
+        },
+        gallery: [
+            "/offices-1.png",
+            "/offices-2.png",
+            "/offices-3.png",
+            "/offices-4.png",
+            "/offices-3.png",
+            "/offices-5.png",
+            "/offices-1.png",
+            "/offices-6.png",
+        ],
+    },
+
+    {
+        slug: "enaara-hotel",
+        title: ["The", "Enaara Hotels"],
+        description:
+            "Combining considered planning with elevated aesthetics, the project reflects Enaara Developers' ability to execute developments that remain commercially relevant",
+        heroDescription:
+            "Combining considered planning with elevated aesthetics, the project reflects Enaara Developers' ability to execute developments that remain commercially relevant",
+        image: "/hotel-1.png",
+        heroImage: "/hotel-1.png",
+        overlayImage: "/hotel-2.png",
+        overviewImage: "/hotel-3.png",
+        overview: [
+            "A professional destination built for modern urban commercial districts. Madison Square Offices is designed to support elevated workplace environments with functional planning, accessibility, and long-term operational value.",
+            "The development brings together flexible office spaces, structured circulation, and purpose-designed commercial environments. With a focus on quality execution and tenant-ready delivery, Madison Square Offices supports reliable and high-performance professional use.",
+        ],
+        highlights: {
+            address:
+                "29 Kashmir Rd, opposite GPO Faisal Shopping Mall, Saddar, Rawalpindi, 46000, Pakistan",
+            coordinates: [33.5953242, 73.0503645],
+            items: [
+                {
+                    label: "Development Type",
+                    value: "Office – Commercial",
+                },
+                {
+                    label: "Location",
+                    value: "Saddar, Rawalpindi",
+                },
+                {
+                    label: "Status",
+                    value: "Launched",
                 },
                 {
                     label: "Sectors",
@@ -137,12 +187,12 @@ export const PROJECTS = [
         gallery: [
             "/hotel-1.png",
             "/hotel-2.png",
-            "/hotel-1.png",
-            "/hotel-2.png",
-            "/result.png",
-            "/hotel-1.png",
-            "/hotel-2.png",
-            "/hotel-1.png",
+            "/hotel-3.png",
+            "/hotel-4.png",
+            "/hotel-5.png",
+            "/hotel-6.png",
+            "/hotel-7.png",
+            "/hotel-3.png",
         ],
     },
 ];

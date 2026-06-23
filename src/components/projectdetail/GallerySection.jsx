@@ -19,7 +19,6 @@ function GalleryImage({ src, alt, className }) {
             src={src}
             alt={alt}
             className={`w-full ${className}`}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
     );
 }
@@ -51,7 +50,7 @@ export default function GallerySection({ project }) {
                                     key={`${rowIndex}-${index}`}
                                     src={src}
                                     alt={`${alt} gallery ${imageIndex - images.length + index + 1}`}
-                                    className={row.height}
+                                    className={row.height} w-full 
                                 />
                             ))}
                         </div>

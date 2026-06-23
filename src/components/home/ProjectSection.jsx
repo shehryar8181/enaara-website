@@ -7,7 +7,7 @@ const PROJECTS = [
         slug: "madison-square-rawalpindi",
         title: ["Madison", "Square Mall Rawalpindi"],
         description:
-            "A fully operational retail shopping mall located in the heart of Saddar, Rawalpindi.",
+            "Madison Square Mall Rawalpindi is an operational retail shopping mall located in Saddar Rawalpindi, one of the city's busiest and most commercially active districts.",
         image: "/msr-1.png",
         overlayImage: "/msr-2.png",
     },
@@ -15,17 +15,17 @@ const PROJECTS = [
         slug: "madison-square-lahore",
         title: ["Madison", "Square Mall Lahore"],
         description:
-            "A fully operational retail shopping mall located in the heart of Saddar, Rawalpindi.",
-        image: "/msl-1.png",
+            "Madison Square Lahore is a delivered hospitality and commercial development designed to offer a refined urban experience through thoughtfully planned hospitality spaces and designer commercial retail.",
+        image: "/msl-3.png",
         overlayImage: "/msl-2.png",
     },
     {
-        slug: "madison-square-offices",
-        title: ["The", "Enaara Hotels"],
+        slug: "madison-square-central",
+        title: ["Madison", "Square Central"],
         description:
-            "A fully operational retail shopping mall located in the heart of Saddar, Rawalpindi.",
-        image: "/hotel-1.png",
-        overlayImage: "/hotel-2.png",
+            "Madison Square Central is a commercial office development designed to support evolving workplace and business requirements within an urban professional environment.",
+        image: "/offices-1.png",
+        overlayImage: "/offices-6.png",
     },
 ];
 
@@ -55,7 +55,7 @@ function ProjectImages({ image, overlayImage, title, reversed = false, className
                 src={image}
                 alt={alt}
                 className="h-56 w-[80%] sm:h-72 lg:h-[40vw] lg:w-[53.3vw]"
-                sizes="(max-width: 1024px) 80vw, 55vw"
+                // sizes="(max-width: 1024px) 50vw, 35vw"
             />
             <div
                 className={`absolute top-[50%] right-0 h-36 w-[65%] sm:h-44 lg:h-[25vw] lg:w-[45vw] ${reversed ? "lg:right-[-69%] lg:left-auto" : "lg:left-[-67%]"
@@ -66,7 +66,7 @@ function ProjectImages({ image, overlayImage, title, reversed = false, className
                     alt=""
                     speed={20}
                     className="h-full w-full"
-                    sizes="(max-width: 1024px) 65vw, 45vw"
+                    // sizes="(max-width: 1024px) 65vw, 45vw"
                 />
             </div>
         </div>

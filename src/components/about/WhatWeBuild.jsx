@@ -9,13 +9,13 @@ const BUILD_ITEMS = [
         image: "/hotel-1.png",
         alt: "Commercial development tower",
     },
-    {
-        title: "Introductory Copy",
-        description:
-            "Enaara Developers Operates Across Four Core Development Sectors, Each Informed By Real Market Demand And Long-Term Investment Relevance.",
-        image: "/hotel-2.png",
-        alt: "Modern interior development",
-    },
+    // {
+    //     title: "Introductory Copy",
+    //     description:
+    //         "Enaara Developers Operates Across Four Core Development Sectors, Each Informed By Real Market Demand And Long-Term Investment Relevance.",
+    //     image: "/hotel-2.png",
+    //     alt: "Modern interior development",
+    // },
     {
         title: "Retail Development",
         description:

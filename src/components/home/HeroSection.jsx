@@ -43,11 +43,18 @@ export default function HeroSection() {
                 return (
                     <div
                         key={slide.image}
-                        className={`absolute inset-0 bg-cover bg-center bg-no-repeat ${FADE} ${isActive ? "z-2 opacity-100" : "z-1 opacity-0"
-                            }`}
-                        style={{ backgroundImage: `url('${slide.image}')` }}
+                        className={`absolute inset-0 ${FADE} ${isActive ? "z-2 opacity-100" : "z-1 opacity-0"}`}
                         aria-hidden={!isActive}
-                    />
+                    >
+                        <div
+                            className="absolute inset-0 bg-cover bg-center bg-no-repeat lg:hidden"
+                            style={{ backgroundImage: `url('${slide.imageMobile}')` }}
+                        />
+                        <div
+                            className="absolute inset-0 hidden bg-cover bg-center bg-no-repeat lg:block"
+                            style={{ backgroundImage: `url('${slide.image}')` }}
+                        />
+                    </div>
                 );
             })}
 

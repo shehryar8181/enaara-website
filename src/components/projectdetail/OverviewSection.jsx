@@ -23,7 +23,7 @@ export default function OverviewSection({ project }) {
                 alt={alt}
                 priority
                 className="mx-auto mt-8 h-76 w-full sm:h-92 lg:mt-[5vw] lg:h-[42vw]"
-                sizes="(max-width: 1024px) 100vw, 90vw"
+                sizes="(max-width: 1024px) 70vw, 45vw"
             />
         </section>
     );
