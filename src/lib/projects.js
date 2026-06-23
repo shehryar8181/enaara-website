@@ -7,9 +7,9 @@ export const PROJECTS = [
         heroDescription:
             "A fully operational retail destination in the heart of Saddar, Rawalpindi, designed for accessibility, convenience, and high-density commercial activity.",
         image: "/msr-1.png",
-        heroImage: "/msr-1.png",
+        heroImage: "/slider-2.png",
         overlayImage: "/msr-2.png",
-        overviewImage: "/msr-1.png",
+        overviewImage: "/slider-2.png",
         overview: [
             "A retail destination built for Rawalpindi's most commercially active urban district. Madison Square Mall Rawalpindi is a fully operational retail shopping destination designed to support convenience-driven urban retail in Saddar, one of Rawalpindi's densest and most commercially engaged areas.",
             "The development brings together fashion, lifestyle, food, and everyday shopping within an organized, accessible, and purpose-designed retail environment. With a focus on structured tenant mix and consistent footfall management, Madison Square Mall Rawalpindi delivers a reliable and high-activity retail experience.",
@@ -56,9 +56,9 @@ export const PROJECTS = [
         heroDescription:
             "A thoughtfully planned retail environment delivering long-term commercial value in one of Lahore's prime urban markets.",
         image: "/msl-3.png",
-        heroImage: "/msl-3.png",
+        heroImage: "/slider-3.png",
         overlayImage: "/msl-2.png",
-        overviewImage: "/msl-4.png",
+        overviewImage: "/slider-3.png",
         overview: [
             "Madison Square Lahore is a delivered hospitality and commercial development designed to offer a refined urban experience through hospitality, designer commercial spaces, and modern architectural planning.",
             "The project reflects Enaara Developers’ commitment to thoughtful execution, elevated aesthetics, and long-term development usability within a growing metropolitan environment.",
