@@ -26,7 +26,7 @@ function ProjectImages({ image, overlayImage, title, reversed = false, className
     const alt = title.join(" ");
 
     return (
-        <div className={`relative w-full pb-16 lg:w-auto lg:pb-0 ${className}`}>
+        <div className={`relative w-full pb-0 lg:w-auto lg:pb-0 ${className}`}>
             <ParallaxImage
                 src={image}
                 alt={alt}
@@ -53,7 +53,7 @@ function ProjectImages({ image, overlayImage, title, reversed = false, className
 
 export default function OurProjects() {
     return (
-        <section className="mx-auto overflow-hidden py-10 lg:py-0">
+        <section className="mx-auto overflow-hidden py-0 lg:py-0">
             <div className="mx-auto flex max-w-[95%] flex-col gap-6 lg:max-w-[90%] lg:flex-row lg:items-center lg:justify-between lg:gap-[5vw]">
                 <div className="w-full lg:max-w-[33%]">
                     <h2 className="mb-0 font-bold">
