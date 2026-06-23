@@ -25,7 +25,7 @@ export default function Preloader() {
                     imageRef.current,
                     { scale: 1, rotation: 0 },
                     {
-                        scale: 6,
+                        scale: 8,
                         rotation: 180,
                         duration: MIN_DURATION - FADE_DURATION,
                         ease: "power1.inOut",
@@ -45,7 +45,7 @@ export default function Preloader() {
     return (
         <div
             ref={containerRef}
-            className="fixed inset-0 z-[9999] overflow-hidden will-animate"
+            className="fixed inset-0 h-screen w-screen z-[9999] overflow-hidden will-animate"
             aria-hidden="true"
         >
             <img
